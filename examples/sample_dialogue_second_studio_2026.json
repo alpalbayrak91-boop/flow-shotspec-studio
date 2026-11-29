@@ -1,0 +1,74 @@
+{
+  "schema_version": "2026.12.05-v2",
+  "product_title": "ONERI [Gemini] — Post-Dec 5 Google Flow Notion Dialogue-Second Studio & Credit Optimizer",
+  "commerce_channels": {
+    "polar_sh": {
+      "url": "https://polar.sh/resources/pricing",
+      "price_usd": 29,
+      "fee_structure": "5 percent + 0.50 USD per transaction (replaces Lemon Squeezy shut down on Nov 16, 2026: https://www.lemonsqueezy.com/blog/saying-goodbye-to-lemon-squeezy)"
+    },
+    "apify_store_ppe": {
+      "url": "https://docs.apify.com/actors/monetize/pay-per-event",
+      "event_price_usd": 0.05,
+      "creator_revenue_share_pct": 80
+    }
+  },
+  "retired_models_blocked_after_2026_12_05": [
+    "Veo 3.1 Fast (Retired Dec 5, 2026)",
+    "Veo 3.1 Quality (Retired Dec 5, 2026)",
+    "Omni Flash 1.1 (Retired Dec 5, 2026)",
+    "Veo Extend (Retired Nov 5, 2026)"
+  ],
+  "active_production_models": [
+    {
+      "model_id": "gemini_omni_flash_1_2",
+      "credit_rule": "360p: 1 cr/s (1-10s), +2 cr/s (11-15s); 720p: 3 cr/s (1-10s), +6 cr/s (11-15s); Omni Extend: +3 to +10s at 3 cr/s in 720p",
+      "upscale_rule": "1080p Upscale: 0 cr (1-10s); 4K Upscale: 50 cr flat on AI Ultra only",
+      "source_url": "https://support.google.com/flow/answer/16526234?hl=en&co=GENIE.Platform%3DDesktop"
+    },
+    {
+      "model_id": "veo_3_1_lite",
+      "credit_rule": "4s/6s/8s 720p: 5 credits flat on AI Ultra, 10 credits flat on AI Pro, 0 credits in Lower Priority mode on AI Ultra 20x",
+      "upscale_rule": "1080p Upscale: 0 cr; watermark removal requires Google AI Ultra",
+      "source_url": "https://support.google.com/flow/answer/16352836?hl=en"
+    }
+  ],
+  "notion_database_properties_and_formulas": [
+    {
+      "property_name": "Word_Count",
+      "type": "formula",
+      "notion_formula_2_0": "if(empty(prop(\"Voiceover_Text\")), 0, length(replaceAll(trim(prop(\"Voiceover_Text\")), \"[^ ]\", \"\")) + 1)",
+      "description": "Counts spoken words in Voiceover_Text without external plugins."
+    },
+    {
+      "property_name": "Words_Per_Second",
+      "type": "formula",
+      "notion_formula_2_0": "round((prop(\"Word_Count\") / max(prop(\"Clip_Duration_Sec\"), 1)) * 100) / 100",
+      "description": "Computes spoken words per second to prevent lip-sync or pacing overflow."
+    },
+    {
+      "property_name": "Pacing_Gate_Status",
+      "type": "formula",
+      "notion_formula_2_0": "if(prop(\"Words_Per_Second\") > 2.6, \"FAIL: Cut words (>2.6 w/s)\", if(prop(\"Words_Per_Second\") < 1.0, \"WARN: Sparse (<1.0 w/s)\", \"PASS: Optimal (1.0-2.6 w/s)\"))",
+      "description": "Enforces the 1.0 to 2.6 words/sec deterministic narration window."
+    },
+    {
+      "property_name": "Model_Deprecation_Guard",
+      "type": "formula",
+      "notion_formula_2_0": "if(contains(prop(\"Model\"), \"Veo 3.1 Fast\") or contains(prop(\"Model\"), \"Veo 3.1 Quality\") or contains(prop(\"Model\"), \"Omni Flash 1.1\"), \"BLOCKED: Retires Dec 5 2026 -> Switch to Omni Flash 1.2 or Veo 3.1 Lite\", \"ACTIVE_2026_12\")",
+      "description": "Flags any legacy pre-Dec 5, 2026 model before credits are spent."
+    },
+    {
+      "property_name": "Flow_Credit_Cost",
+      "type": "formula",
+      "notion_formula_2_0": "if(prop(\"Render_Engine\") == \"Remotion_60fps\", 0, if(prop(\"Model\") == \"Veo 3.1 Lite Ultra\", 5, if(prop(\"Model\") == \"Veo 3.1 Lite Pro\", 10, if(prop(\"Resolution\") == \"360p_Draft\", if(prop(\"Clip_Duration_Sec\") <= 10, prop(\"Clip_Duration_Sec\") * 1, 10 + (prop(\"Clip_Duration_Sec\") - 10) * 2), if(prop(\"Clip_Duration_Sec\") <= 10, prop(\"Clip_Duration_Sec\") * 3, 30 + (prop(\"Clip_Duration_Sec\") - 10) * 6))))) + if(prop(\"Upscale\") == \"4K_Ultra\", 50, 0)",
+      "description": "Exact post-Dec 5, 2026 Google Flow credit calculation including 11-15s surcharge and 0-credit 1080p vs 50-credit 4K upscale."
+    },
+    {
+      "property_name": "Account_Tier_Assignment",
+      "type": "formula",
+      "notion_formula_2_0": "if(prop(\"Personal_Project_Lock\") == true, \"LOCKED: Wait for Alp Raw Script (Zero AI Joke/Dialogue)\", if(prop(\"Stage\") == \"Draft_360p\", \"AI_PRO_12_FLEET (Watermark OK)\", \"AI_ULTRA_5_COMMERCIAL (Watermark OFF, 1080p/4K)\"))",
+      "description": "Protects personal account PRIMARY_CREATIVE_ACCOUNT and routes commercial exports to the 5 active AI Ultra accounts."
+    }
+  ]
+}

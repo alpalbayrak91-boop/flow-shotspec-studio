@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pazaryeri Video Motoru v2 — 10 Fotoğraftan 10sn MP4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.48 system-ui,sans-serif;background:#0b0f17;color:#eef2ff}
+a{color:#38bdf8;text-decoration:none}
+.w{max-width:1080px;margin:0 auto;padding:14px 14px 28px}
+.fx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+.top{padding-bottom:10px;border-bottom:1px solid #26334d;margin-bottom:12px}
+.bk,.bs,.pb,.mb,.fc,.sb,.kpi,.cbx{background:#182132;border:1px solid #26334d;color:#eef2ff;border-radius:8px}
+.bk,.bs,.pb,.mb,.fc,.bp,input{cursor:pointer}
+.bk{padding:5px 11px;border-radius:99px;font-weight:600}
+.pl{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.14);color:#38bdf8}
+.ok{background:rgba(52,211,153,.14);color:#34d399}.wn{background:rgba(251,191,36,.14);color:#fbbf24}
+h1{font-size:1.4rem;margin-bottom:4px}.mu{color:#94a3b8}
+.g2{display:grid;grid-template-columns:1.12fr .88fr;gap:12px;margin:10px 0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cd,.pc{background:#121826;border:1px solid #26334d;border-radius:12px;padding:13px}
+.pb,.mb{padding:7px;text-align:left;font-size:.75rem}.pb.on{border-color:#38bdf8;background:rgba(14,165,233,.15)}
+.pb b,.fc b,.sb b,.kpi b{display:block}.pb span,.fc small,.sb i,.kpi i{font-style:normal;font-size:.67rem;color:#94a3b8}
+.stg{background:#070a10;border:1px solid #26334d;border-radius:10px;padding:9px;margin:8px 0}
+.ch{display:flex;align-items:center;justify-content:center;height:236px;margin-bottom:7px}
+canvas{max-height:100%;max-width:100%;border-radius:8px;border:1px solid #334155}
+.bp{background:linear-gradient(135deg,#0ea5e9,#10b981);border:none;color:#fff;font-weight:700;padding:6px 12px;border-radius:8px}
+.bs{padding:4px 8px;font-size:.74rem;font-weight:600}input[type=range]{accent-color:#38bdf8}
+.fs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.fc{padding:5px;font-size:.67rem}
+.fc.on,.mb.on{border-color:#34d399;background:rgba(52,211,153,.14)}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0}.sb,.kpi,.cbx{padding:7px 9px}
+.alrt{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#fde68a;padding:7px 9px;border-radius:8px;font-size:.76rem;margin-bottom:7px}
+.cmd{background:#06090f;border:1px solid #26334d;border-radius:8px;padding:8px;font:11px/1.42 monospace;color:#a7f3d0;white-space:pre-wrap;word-break:break-word}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.kpi b{font-size:1rem;margin:2px 0}.kpi em{font-style:normal;font-size:.69rem;color:#34d399}
+table{width:100%;border-collapse:collapse;font-size:.76rem}th,td{padding:6px;border-bottom:1px solid #26334d;text-align:left}th{color:#94a3b8}
+.pc{display:flex;flex-direction:column;justify-content:space-between}.pro{border-color:#818cf8}
+.ptg{font-size:1.35rem;font-weight:800;margin:3px 0}.pul{list-style:none;display:grid;gap:3px;font-size:.75rem;margin:7px 0 10px}
+.pul li::before{content:"✓ ";color:#34d399;font-weight:800}
+.buy{display:block;text-align:center;padding:8px;border-radius:8px;font-weight:700;color:#fff;background:linear-gradient(135deg,#0ea5e9,#10b981)}
+.fr{background:linear-gradient(135deg,#334155,#0f766e)}.pr{background:linear-gradient(135deg,#6366f1,#ec4899)}
+footer{margin-top:16px;padding-top:10px;border-top:1px solid #26334d;font-size:.74rem;color:#94a3b8}
+@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+<nav class="top fx"><a href="index.html" class="bk">← index.html</a><div class="fx"><span class="pl">10 Kare → 10sn MP4</span><span class="pl ok">0 Flow Kredisi</span><span class="pl wn">Trendyol · Shopify · Etsy</span></div></nav>
+<h1>E-Ticaret Pazaryeri Ürün Videosu Simülatörü (v2)</h1>
+<p class="mu">10 ürün fotoğrafından 10sn video: Trendyol (<code>1080x1920</code> 9:16, <code>&gt;=8.0sn</code>), Shopify (<code>1080x1350</code> 4:5) ve Etsy (<code>1080x1080</code> 1:1 sessiz <code>-an</code>).</p>
+<section class="g2">
+<div class="cd">
+<div class="fx"><b>1. Canlı Kanvas Önizleyici</b><span class="pl" id="rBdg">1080x1920 · 9:16 · 10.0sn</span></div>
+<div class="g3" style="margin-top:6px">
+<button type="button" class="pb on" data-p="trendyol"><b>Trendyol</b><span>1080x1920 (9:16) · &gt;=8.0sn</span></button>
+<button type="button" class="pb" data-p="shopify"><b>Shopify</b><span>1080x1350 (4:5) · 10.0sn</span></button>
+<button type="button" class="pb" data-p="etsy"><b>Etsy</b><span>1080x1080 (1:1) · Sessiz (-an)</span></button>
+</div>
+<div class="stg"><div class="ch"><canvas id="cv" width="270" height="480"></canvas></div>
+<div class="fx"><button type="button" class="bp" id="pBtn">Duraklat</button><button type="button" class="bs" id="rBtn">0.0sn</button><input type="range" id="tSl" min="0" max="10" step="0.05" value="0" style="flex:1" /><span class="mu" id="tRd">0.0s/10s</span></div></div>
+<div class="fs" id="fSt"></div>
+</div>
+<div class="cd">
+<div class="fx"><b>2. FFmpeg Komut Üreticisi</b><button type="button" class="bs" id="cBtn">Kopyala</button></div>
+<div class="sp">
+<div class="sb"><i>BOYUT</i><b id="sRes">1080x1920 (9:16)</b></div><div class="sb"><i>SÜRE</i><b id="sDur">10.0sn (&gt;=8.0sn)</b></div>
+<div class="sb"><i>SES</i><b id="sAud">AAC 128k</b></div><div class="sb"><i>CODEC</i><b>H.264 · 30 FPS</b></div>
+</div>
+<div class="alrt" id="rBox"></div><pre class="cmd" id="cmdB"></pre>
+</div>
+</section>
+<section class="cd" style="margin-bottom:12px">
+<div class="fx"><b>3. SKU Maliyet, FFmpeg Süresi ve Ajans Karşılaştırması</b><span class="pl ok">1 USD = 38 TRY</span></div>
+<div class="g2">
+<div class="cbx"><div class="fx"><span>SKU Sayısı</span><b id="skuL">25 SKU</b></div><input type="range" id="skuR" min="1" max="500" value="25" style="width:100%;margin:5px 0" /><div class="fx" id="qBox"></div></div>
+<div class="cbx"><b>Üretim Modu</b><div class="sp"><button type="button" class="mb on" id="mDet"><b>Deterministik</b><span class="mu">0 Kredi · 0 USD</span></button><button type="button" class="mb" id="mHyb"><b>Hibrit Mod</b><span class="mu">1 AI Klip + 9 Kare</span></button></div></div>
+</div>
+<div class="kpis">
+<div class="kpi"><i>FFmpeg Render</i><b id="kTm">1 dk 05 sn</b><em id="kTmS">~2.6 sn/SKU</em></div><div class="kpi"><i>Flow Kredisi</i><b id="kCr">0 Kredi</b><em id="kCrS">0.00 USD (0 TRY)</em></div>
+<div class="kpi"><i>Video Ajansı</i><b id="kAg">1,875 USD</b><em id="kAgS">71,250 TRY</em></div><div class="kpi"><i>Net Tasarruf</i><b id="kSv">1,846 USD</b><em id="kSvS">70,148 TRY</em></div>
+</div>
+<table><thead><tr><th>Kriter</th><th>Deterministik</th><th>Hibrit Flow</th><th>Ajans</th></tr></thead><tbody>
+<tr><td><b>Flow Kredisi</b></td><td>0 Kredi / SKU</td><td id="tHC">10/SKU (250)</td><td>Yok</td></tr>
+<tr><td><b>Değişken Gider</b></td><td>0 USD (0 TRY)</td><td id="tHV">3.50 USD (133 TRY)</td><td id="tAT">1,875 USD (71,250 TRY)</td></tr>
+<tr><td><b>Toplam Süre</b></td><td id="tDT">1 dk 05 sn</td><td id="tHT">4 dk 35 sn</td><td id="tAgT">5-10 Gün</td></tr>
+</tbody></table>
+</section>
+<section>
+<div class="fx" style="margin-bottom:6px"><b>4. Açık Kaynak ve Lisans Paketleri (Polar)</b><span class="pl">Tek Seferlik</span></div>
+<div class="g3">
+<div class="pc"><div><span class="pl ok">Topluluk</span><h3>Açık Kaynak</h3><div class="ptg">0 USD</div><small class="mu">0 TRY · Tek SKU</small><ul class="pul"><li>10 kare FFmpeg şablonu</li><li>Etsy 1080x1080 1:1 -an</li><li>MIT ön-prodüksiyon aracı</li></ul></div><a href="https://buy.polar.sh/polar_cl_SsrkJYbeJ0RjRVVVe5p1PqpbgWQicClRvJZuJ49mf1I" class="buy fr" target="_blank" rel="noopener noreferrer">Ücretsiz İndir — 0 USD</a></div>
+<div class="pc"><div><span class="pl">Mağaza</span><h3>Starter Motor</h3><div class="ptg">29 USD</div><small class="mu">1,102 TRY · Sınırsız SKU</small><ul class="pul"><li>Trendyol 1080x1920 &gt;=8.0sn</li><li>Shopify 1080x1350 4:5 + Etsy</li><li>Toplu klasör + Ken Burns</li></ul></div><a href="https://buy.polar.sh/polar_cl_jtluga8xBzPCnSNrHCZP7VrJY8eNoUdywnMts0N1Sfj" class="buy" target="_blank" rel="noopener noreferrer">Starter — 29 USD</a></div>
+<div class="pc pro"><div><span class="pl wn">Ajans</span><h3>Pro Hibrit</h3><div class="ptg">59 USD</div><small class="mu">2,242 TRY · Ticari Lisans</small><ul class="pul"><li>Tüm pazaryeri profilleri</li><li>Hibrit 1. kare AI + 9 fotoğraf</li><li>CSV rozet + 3 format paralel</li></ul></div><a href="https://buy.polar.sh/polar_cl_xWoqa5mTaK36SEpCFVg240fCkHTgxsr7nNVNj0mkWz5" class="buy pr" target="_blank" rel="noopener noreferrer">Pro — 59 USD</a></div>
+</div>
+</section>
+<footer class="fx"><div>Independent open-source pre-production toolkit — not affiliated with Google LLC</div><nav class="fx"><a href="index.html">index.html</a><a href="about.html">about.html</a><a href="privacy.html">privacy.html</a><a href="terms.html">terms.html</a></nav></footer>
+</div>
+<script>
+(function(){
+var R=38,st={p:"trendyol",play:true,t:0,last:performance.now(),sku:25,mode:"det"},
+PL={
+trendyol:[1080,1920,270,480,"9:16",">=8.0sn","AAC 128k","-c:a aac -b:a 128k","#f97316","Trendyol: 1080x1920 (9:16) ve >=8.0sn zorunlu."],
+shopify:[1080,1350,300,375,"4:5","10.0sn","AAC 128k","-c:a aac -b:a 128k","#10b981","Shopify: Mobil kartta 1080x1350 (4:5) tam alan sağlar."],
+etsy:[1080,1080,300,300,"1:1","10.0sn","Sessiz (-an)","-an","#f59e0b","Etsy: 1080x1080 (1:1) kare ve sessiz (-an) zorunlu."]
+},
+FR=[["01·Vitrin","Tam","#1d4ed8"],["02·Profil","45°","#0f766e"],["03·Doku","Lif","#4338ca"],["04·Dikiş","Detay","#0369a1"],["05·Toka","Metal","#b45309"],["06·İç","Hacim","#047857"],["07·Ölçek","Boy","#9d174d"],["08·Renk","Ton","#52525b"],["09·Duruş","Stil","#0284c7"],["10·Kutu","Kargo","#059669"]];
+function el(i){return document.getElementById(i);}function tx(i,v){el(i).textContent=v;}
+var cv=el("cv"),c=cv.getContext("2d"),tSl=el("tSl");
+function rB(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);}
+function fm(n){return Math.round(n).toLocaleString("en-US");}
+function fS(v){var s=Math.round(v),m=Math.floor(s/60),r=s%60;return s<60?s+" sn":m<60?m+" dk "+(r<10?"0"+r:r)+" sn":Math.floor(m/60)+" sa "+(m%60)+" dk";}
+function cmd(){var p=PL[st.p];return "ffmpeg -y "+(st.mode==="hyb"?"-i hero.mp4 ":"")+"-framerate 1 -i sku_%02d.jpg -vf \"scale="+p[0]+":"+p[1]+":force_original_aspect_ratio=increase,crop="+p[0]+":"+p[1]+",zoompan=z='min(zoom+0.0018,1.12)':d=30:s="+p[0]+"x"+p[1]+":fps=30,format=yuv420p\" -t 10.0 -r 30 -c:v libx264 -crf 21 "+p[7]+" out_"+st.p+".mp4";}
+function scn(f,pr){
+var w=cv.width,h=cv.height,bw=Math.min(w,h)*.44,bh=bw*.88;
+c.save();c.translate(w/2,h*.47);c.scale(1+pr*.08,1+pr*.08);
+var g=c.createLinearGradient(-w/2,-h/2,w/2,h/2);g.addColorStop(0,"#0f172a");g.addColorStop(1,f[2]);
+c.fillStyle=g;c.fillRect(-w*.6,-h*.6,w*1.2,h*1.2);c.strokeStyle="#38bdf8";c.lineWidth=3;c.fillStyle="rgba(255,255,255,.1)";
+rB(-bw/2,-bh/2,bw,bh,14);c.fill();c.stroke();c.beginPath();c.arc(0,-bh/2,bw*.22,Math.PI,0,false);c.stroke();
+c.fillStyle="#38bdf8";rB(-bw*.34,-bh*.12,bw*.68,bh*.24,7);c.fill();
+c.fillStyle="#0b0f17";c.font="bold 11px sans-serif";c.textAlign="center";c.fillText("HIZLI KARGO",0,4);c.restore();
+}
+function draw(){
+var p=PL[st.p],w=cv.width,h=cv.height,t=Math.min(9.999,Math.max(0,st.t)),ix=Math.floor(t),lp=t-ix,f=FR[ix];
+c.clearRect(0,0,w,h);scn(f,lp);if(lp>.82&&ix<9){c.save();c.globalAlpha=(lp-.82)/.18;scn(FR[ix+1],0);c.restore();}
+c.fillStyle="rgba(7,10,16,.82)";rB(10,10,w-20,26,7);c.fill();rB(10,h-58,w-20,48,8);c.fill();
+c.fillStyle=p[8];c.beginPath();c.arc(20,23,4,0,Math.PI*2);c.fill();
+c.fillStyle="#f8fafc";c.font="600 10.5px sans-serif";c.textAlign="left";
+c.fillText(st.p.toUpperCase()+" "+p[0]+"x"+p[1]+" ("+p[4]+")"+(st.p==="etsy"?" -an":st.p==="trendyol"?" >=8.0sn":""),29,27);
+c.fillStyle="#38bdf8";c.font="700 11px sans-serif";c.fillText(f[0]+" - "+f[1],18,h-41);
+c.fillStyle="#cbd5e1";c.font="10px sans-serif";c.fillText(st.mode==="hyb"&&ix===0?"Hibrit: Kare #1 AI":"Deterministik Ken Burns",18,h-26);
+c.fillStyle="rgba(255,255,255,.16)";c.fillRect(18,h-17,w-36,4);c.fillStyle="#34d399";c.fillRect(18,h-17,(w-36)*(t/10),4);
+tx("tRd",t.toFixed(1)+"s/10s");for(var i=0;i<10;i++)el("fc"+i).className="fc"+(i===ix?" on":"");
+}
+function syncP(){
+var p=PL[st.p];cv.width=p[2];cv.height=p[3];
+document.querySelectorAll(".pb").forEach(function(b){b.className="pb"+(b.dataset.p===st.p?" on":"");});
+tx("rBdg",p[0]+"x"+p[1]+" · "+p[4]+" · 10.0sn");tx("sRes",p[0]+"x"+p[1]+" ("+p[4]+")");
+tx("sDur","10.0sn ("+p[5]+")");tx("sAud",p[6]);tx("rBox",p[9]);tx("cmdB",cmd());draw();
+}
+function syncC(){
+var s=st.sku,dS=s*2.6,hS=s*11,hCr=s*10,hU=s*.14,agU=s*75,lic=st.mode==="det"?29:59,vU=st.mode==="det"?0:hU,sv=Math.max(0,agU-(lic+vU));
+tx("skuL",s+" SKU");tx("kTm",fS(st.mode==="det"?dS:hS));tx("kTmS",st.mode==="det"?"~2.6 sn/SKU":"~11 sn/SKU");
+tx("kCr",fm(st.mode==="det"?0:hCr)+" Kredi");tx("kCrS",vU.toFixed(2)+" USD ("+fm(vU*R)+" TRY)");
+tx("kAg",fm(agU)+" USD");tx("kAgS",fm(agU*R)+" TRY");tx("kSv",fm(sv)+" USD");tx("kSvS",fm(sv*R)+" TRY ("+lic+" USD)");
+tx("tHC","10/SKU ("+fm(hCr)+")");tx("tHV",hU.toFixed(2)+" USD ("+fm(hU*R)+" TRY)");
+tx("tAT",fm(agU)+" USD ("+fm(agU*R)+" TRY)");tx("tDT",fS(dS));tx("tHT",fS(hS));
+tx("tAgT",s<=25?"5-10 Gün":s<=100?"10-21 Gün":"3-6 Hafta");tx("cmdB",cmd());
+}
+FR.forEach(function(f,k){var d=document.createElement("div");d.className="fc"+(k===0?" on":"");d.id="fc"+k;d.innerHTML="<b>"+f[0]+"</b><small>"+f[1]+"</small>";d.onclick=function(){st.t=k+.05;tSl.value=st.t.toFixed(2);draw();};el("fSt").appendChild(d);});
+[10,25,50,100,250,500].forEach(function(n){var b=document.createElement("button");b.type="button";b.className="bs";b.textContent=n;b.onclick=function(){st.sku=n;el("skuR").value=n;syncC();};el("qBox").appendChild(b);});
+document.querySelectorAll(".pb").forEach(function(b){b.onclick=function(){st.p=b.dataset.p;syncP();};});
+el("pBtn").onclick=function(){st.play=!st.play;this.textContent=st.play?"Duraklat":"Oynat";};
+el("rBtn").onclick=function(){st.t=0;tSl.value=0;draw();};tSl.oninput=function(){st.t=+this.value||0;draw();};
+el("cBtn").onclick=function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(el("cmdB").textContent).then(function(){b.textContent="OK!";setTimeout(function(){b.textContent="Kopyala";},1200);});};
+el("skuR").oninput=function(){st.sku=+this.value||1;syncC();};
+el("mDet").onclick=function(){st.mode="det";this.className="mb on";el("mHyb").className="mb";draw();syncC();};
+el("mHyb").onclick=function(){st.mode="hyb";this.className="mb on";el("mDet").className="mb";draw();syncC();};
+function loop(now){var dt=(now-st.last)/1e3;st.last=now;if(st.play){st.t=(st.t+dt)%10;tSl.value=st.t.toFixed(2);draw();}requestAnimationFrame(loop);}
+syncP();syncC();requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

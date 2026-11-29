@@ -1,0 +1,24 @@
+{
+  "actorSpecification": 1,
+  "name": "flow-shotspec-validator",
+  "title": "Flow ShotSpec Validator (Offline JSON Timing & Budget Auditor)",
+  "description": "100% offline deterministic ShotSpec JSON validator: TR/EN 2.5 words/sec dialogue timing, clause-aware auto-splitting, Dec 5 2026 Veo 3.1 Lite / Omni Flash 1.2 credit calculator, and ACTOR_MAX_PAID_DATASET_ITEMS ceiling lock. Never connects to external web interfaces.",
+  "version": "1.0.0",
+  "buildTag": "latest",
+  "dockerfile": "../Dockerfile",
+  "readme": "../README.md",
+  "input": "./input_schema.json",
+  "pricingInfo": {
+    "pricingModel": "PAY_PER_EVENT",
+    "currency": "USD",
+    "developerRevenueSharePct": 80,
+    "events": {
+      "shot-validated": {
+        "title": "Validated ShotSpec Item",
+        "description": "Charged per validated ShotSpec dataset item within ACTOR_MAX_PAID_DATASET_ITEMS ceiling.",
+        "priceUsd": 0.05,
+        "developerNetUsd": 0.04
+      }
+    }
+  }
+}

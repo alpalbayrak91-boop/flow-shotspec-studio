@@ -1,0 +1,58 @@
+{
+  "title": "Flow ShotSpec Validator Input",
+  "description": "Offline validation of Turkish/English ShotSpec JSON lists for 2.5 words/sec pacing, auto-splitting, and credit estimation.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "shots": {
+      "title": "ShotSpec List",
+      "type": "array",
+      "description": "Array of shot specifications containing shot_id, dialogue, duration_sec, visual_prompt, and optional language.",
+      "editor": "json",
+      "default": [
+        {
+          "shot_id": "S01",
+          "language": "tr",
+          "duration_sec": 8,
+          "dialogue": "Merhaba ekip, bugün yeni sinematik ön prodüksiyon hattımızı devreye alıyoruz.",
+          "visual_prompt": "Wide tracking shot inside a modern studio control room, warm tungsten rim light"
+        }
+      ]
+    },
+    "wordsPerSecond": {
+      "title": "Dialogue Pace (Words per Second)",
+      "type": "number",
+      "description": "Speaking rate threshold for Turkish and English dialogue validation.",
+      "default": 2.5
+    },
+    "maxShotDurationSec": {
+      "title": "Maximum Shot Duration (Seconds)",
+      "type": "integer",
+      "description": "Upper duration bound for a single clip before auto-splitting.",
+      "default": 8,
+      "minimum": 4,
+      "maximum": 60
+    },
+    "autoSplitLongDialogue": {
+      "title": "Auto-Split Overflowing Dialogue",
+      "type": "boolean",
+      "description": "Splits shots whose dialogue exceeds maxShotDurationSec into sequential valid sub-shots.",
+      "default": true
+    },
+    "productionDate": {
+      "title": "Production Schedule Date (YYYY-MM-DD)",
+      "type": "string",
+      "description": "Reference date for credit schedule.",
+      "editor": "textfield",
+      "default": "2026-12-05"
+    },
+    "maxPaidItems": {
+      "title": "Optional Input Budget Cap (Items)",
+      "type": "integer",
+      "description": "Optional user cap combined with ACTOR_MAX_PAID_DATASET_ITEMS.",
+      "minimum": 0,
+      "default": 1000
+    }
+  },
+  "required": ["shots"]
+}

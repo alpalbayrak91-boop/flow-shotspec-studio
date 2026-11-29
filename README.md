@@ -1,0 +1,50 @@
+# Flow ShotSpec Studio
+
+> **Legal Notice / Yasal Şerh:** Independent open-source toolkit under MIT License — not affiliated with, endorsed by, or sponsored by Google LLC.
+
+**Flow ShotSpec Studio** ([`alpalbayrak91-boop/flow-shotspec-studio`](https://github.com/alpalbayrak91-boop/flow-shotspec-studio)) is a zero-dependency open-source (MIT) pre-production specification, dialogue-to-second timing validator, December 5, 2026 model-migration CLI, and multi-marketplace FFmpeg template toolkit.
+
+- **Live Interactive Studio (GitHub Pages):** [https://alpalbayrak91-boop.github.io/flow-shotspec-studio/](https://alpalbayrak91-boop.github.io/flow-shotspec-studio/)
+- **Live E-Commerce 10-Photo Simulator:** [https://alpalbayrak91-boop.github.io/flow-shotspec-studio/ecommerce_demo.html](https://alpalbayrak91-boop.github.io/flow-shotspec-studio/ecommerce_demo.html)
+- **Free Starter Sample ZIP (`0 USD` Instant Download):** [https://buy.polar.sh/polar_cl_SsrkJYbeJ0RjRVVVe5p1PqpbgWQicClRvJZuJ49mf1I](https://buy.polar.sh/polar_cl_SsrkJYbeJ0RjRVVVe5p1PqpbgWQicClRvJZuJ49mf1I)
+
+## 1. Core Modules (Zero External Paid API Dependencies)
+
+1. **`flow_dec5_migrator.py` (`10/10` unit tests):** Migrates legacy `Veo 3.1 Fast` / `Veo 3.1 Quality` JSON shot lists to `Veo 3.1 Lite` (`5` credits) and `Gemini Omni Flash 1.2` (`360p` rehearsal -> `720p` final + `<=10s` `0`-credit `1080p` upscale, `number_of_outputs=1`, `Save frame -> First frame` continuity).
+2. **`flow_shotspec_actor.py` + `.actor/` (`10/10` unit tests):** 100% offline Turkish & English `2.5 words/sec` ShotSpec validator with clause-aware auto-splitting and `ACTOR_MAX_PAID_DATASET_ITEMS` budget ceiling lock for Apify Store (`0.05 USD/event`).
+3. **`adobe_stock_125_catalog_generator.py` (`6/6` unit tests):** Generates and audits 125 trademark-free, person-free commercial B-roll CSV metadata rows (`<=190` chars title, `<=49` unique keywords).
+4. **`b2b_code302_and_domestic_suite.py` (`10/10` unit tests):** Zero-float exact integer cent/kurus calculator for cross-border service exports (Law No. 3065 Code 302 `0%` VAT + GVK 89/1-13 `80%` exemption) and domestic B2B packages (`20%` VAT).
+5. **`public_release_opsec_gate.py` (`8/8` unit tests):** Independent pre-release security and OPSEC scanner inspecting directories and nested `.zip` bundles before publication.
+
+## 2. Quickstart CLI & Full Unit Test Suite
+
+```bash
+git clone https://github.com/alpalbayrak91-boop/flow-shotspec-studio.git
+cd flow-shotspec-studio
+
+# Run all deterministic unit tests (standard library only)
+python3 -m unittest discover -s . -p "test_*.py" -v
+
+# Check or migrate a legacy ShotSpec JSON file for the Dec 5, 2026 transition
+python3 flow_dec5_migrator.py examples/sample_dialogue_second_studio_2026.json --dry-run
+```
+
+## 3. 30-Second Apify Console Setup (`Link Git Repository`)
+
+> **STRICT ZERO-BOT GUARANTEE:** `flow-shotspec-validator` is a **100% offline JSON schema and timing validator**. It **never** connects to, scrapes, or automates external web interfaces.
+
+1. Open **Apify Console** -> **Actors** -> **Development** -> **Create new Actor**.
+2. Select **Link Git Repository** and enter `https://github.com/alpalbayrak91-boop/flow-shotspec-studio` (`main` branch).
+3. `.actor/actor.json` and `.actor/input_schema.json` configure `flow-shotspec-validator` automatically; click **Build & Start**.
+
+## 4. Polar.sh Downloadable Template Bundles (TR / EN)
+
+| Paket / Tier | Fiyat / Price | Kapsam / Deliverables | Bağlantı / Link |
+| :--- | :--- | :--- | :--- |
+| **Free Starter Sample** | `0 USD` | Anında indirilebilir örnek ShotSpec JSON + Vibe-Code Linter | [Free Download (`0 USD`)](https://buy.polar.sh/polar_cl_SsrkJYbeJ0RjRVVVe5p1PqpbgWQicClRvJZuJ49mf1I) |
+| **Studio & E-Com Kit** | `29 USD` | 8 modüllü E-Ticaret 10-Foto montajcı + Vibe-Code şablon üreteci | [Studio Kit (`29 USD`)](https://buy.polar.sh/polar_cl_jtluga8xBzPCnSNrHCZP7VrJY8eNoUdywnMts0N1Sfj) |
+| **Agency Master Pack** | `59 USD` | 60-Klip B-Roll kataloğu + 30-SKU 6-Pazaryeri toplu paketleyici | [Agency Pack (`59 USD`)](https://buy.polar.sh/polar_cl_xWoqa5mTaK36SEpCFVg240fCkHTgxsr7nNVNj0mkWz5) |
+
+## 5. License
+
+MIT License. Independent open-source toolkit under MIT License — not affiliated with, endorsed by, or sponsored by Google LLC.
