@@ -1,164 +1,1070 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Pazaryeri Video Motoru v2 — 10 Fotoğraftan 10sn MP4</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font:14px/1.48 system-ui,sans-serif;background:#0b0f17;color:#eef2ff}
-a{color:#38bdf8;text-decoration:none}
-.w{max-width:1080px;margin:0 auto;padding:14px 14px 28px}
-.fx{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
-.top{padding-bottom:10px;border-bottom:1px solid #26334d;margin-bottom:12px}
-.bk,.bs,.pb,.mb,.fc,.sb,.kpi,.cbx{background:#182132;border:1px solid #26334d;color:#eef2ff;border-radius:8px}
-.bk,.bs,.pb,.mb,.fc,.bp,input{cursor:pointer}
-.bk{padding:5px 11px;border-radius:99px;font-weight:600}
-.pl{font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.14);color:#38bdf8}
-.ok{background:rgba(52,211,153,.14);color:#34d399}.wn{background:rgba(251,191,36,.14);color:#fbbf24}
-h1{font-size:1.4rem;margin-bottom:4px}.mu{color:#94a3b8}
-.g2{display:grid;grid-template-columns:1.12fr .88fr;gap:12px;margin:10px 0}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.cd,.pc{background:#121826;border:1px solid #26334d;border-radius:12px;padding:13px}
-.pb,.mb{padding:7px;text-align:left;font-size:.75rem}.pb.on{border-color:#38bdf8;background:rgba(14,165,233,.15)}
-.pb b,.fc b,.sb b,.kpi b{display:block}.pb span,.fc small,.sb i,.kpi i{font-style:normal;font-size:.67rem;color:#94a3b8}
-.stg{background:#070a10;border:1px solid #26334d;border-radius:10px;padding:9px;margin:8px 0}
-.ch{display:flex;align-items:center;justify-content:center;height:236px;margin-bottom:7px}
-canvas{max-height:100%;max-width:100%;border-radius:8px;border:1px solid #334155}
-.bp{background:linear-gradient(135deg,#0ea5e9,#10b981);border:none;color:#fff;font-weight:700;padding:6px 12px;border-radius:8px}
-.bs{padding:4px 8px;font-size:.74rem;font-weight:600}input[type=range]{accent-color:#38bdf8}
-.fs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.fc{padding:5px;font-size:.67rem}
-.fc.on,.mb.on{border-color:#34d399;background:rgba(52,211,153,.14)}
-.sp{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:7px 0}.sb,.kpi,.cbx{padding:7px 9px}
-.alrt{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#fde68a;padding:7px 9px;border-radius:8px;font-size:.76rem;margin-bottom:7px}
-.cmd{background:#06090f;border:1px solid #26334d;border-radius:8px;padding:8px;font:11px/1.42 monospace;color:#a7f3d0;white-space:pre-wrap;word-break:break-word}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
-.kpi b{font-size:1rem;margin:2px 0}.kpi em{font-style:normal;font-size:.69rem;color:#34d399}
-table{width:100%;border-collapse:collapse;font-size:.76rem}th,td{padding:6px;border-bottom:1px solid #26334d;text-align:left}th{color:#94a3b8}
-.pc{display:flex;flex-direction:column;justify-content:space-between}.pro{border-color:#818cf8}
-.ptg{font-size:1.35rem;font-weight:800;margin:3px 0}.pul{list-style:none;display:grid;gap:3px;font-size:.75rem;margin:7px 0 10px}
-.pul li::before{content:"✓ ";color:#34d399;font-weight:800}
-.buy{display:block;text-align:center;padding:8px;border-radius:8px;font-weight:700;color:#fff;background:linear-gradient(135deg,#0ea5e9,#10b981)}
-.fr{background:linear-gradient(135deg,#334155,#0f766e)}.pr{background:linear-gradient(135deg,#6366f1,#ec4899)}
-footer{margin-top:16px;padding-top:10px;border-top:1px solid #26334d;font-size:.74rem;color:#94a3b8}
-@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flow ShotSpec Studio v2 — Sinematik Ön-Prodüksiyon &amp; Kredi Stüdyosu</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background-color: #060912; color: #f8fafc; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .glass { background: rgba(13, 20, 36, 0.78); backdrop-filter: blur(16px); border: 1px solid rgba(148, 163, 184, 0.16); }
+    .glass-strong { background: rgba(10, 15, 28, 0.92); backdrop-filter: blur(20px); border: 1px solid rgba(56, 189, 248, 0.24); }
+    input[type="range"] { accent-color: #10b981; }
+  </style>
 </head>
-<body>
-<div class="w">
-<nav class="top fx"><a href="index.html" class="bk">← index.html</a><div class="fx"><span class="pl">10 Kare → 10sn MP4</span><span class="pl ok">0 Flow Kredisi</span><span class="pl wn">Trendyol · Shopify · Etsy</span></div></nav>
-<h1>E-Ticaret Pazaryeri Ürün Videosu Simülatörü (v2)</h1>
-<p class="mu">10 ürün fotoğrafından 10sn video: Trendyol (<code>1080x1920</code> 9:16, <code>&gt;=8.0sn</code>), Shopify (<code>1080x1350</code> 4:5) ve Etsy (<code>1080x1080</code> 1:1 sessiz <code>-an</code>).</p>
-<section class="g2">
-<div class="cd">
-<div class="fx"><b>1. Canlı Kanvas Önizleyici</b><span class="pl" id="rBdg">1080x1920 · 9:16 · 10.0sn</span></div>
-<div class="g3" style="margin-top:6px">
-<button type="button" class="pb on" data-p="trendyol"><b>Trendyol</b><span>1080x1920 (9:16) · &gt;=8.0sn</span></button>
-<button type="button" class="pb" data-p="shopify"><b>Shopify</b><span>1080x1350 (4:5) · 10.0sn</span></button>
-<button type="button" class="pb" data-p="etsy"><b>Etsy</b><span>1080x1080 (1:1) · Sessiz (-an)</span></button>
-</div>
-<div class="stg"><div class="ch"><canvas id="cv" width="270" height="480"></canvas></div>
-<div class="fx"><button type="button" class="bp" id="pBtn">Duraklat</button><button type="button" class="bs" id="rBtn">0.0sn</button><input type="range" id="tSl" min="0" max="10" step="0.05" value="0" style="flex:1" /><span class="mu" id="tRd">0.0s/10s</span></div></div>
-<div class="fs" id="fSt"></div>
-</div>
-<div class="cd">
-<div class="fx"><b>2. FFmpeg Komut Üreticisi</b><button type="button" class="bs" id="cBtn">Kopyala</button></div>
-<div class="sp">
-<div class="sb"><i>BOYUT</i><b id="sRes">1080x1920 (9:16)</b></div><div class="sb"><i>SÜRE</i><b id="sDur">10.0sn (&gt;=8.0sn)</b></div>
-<div class="sb"><i>SES</i><b id="sAud">AAC 128k</b></div><div class="sb"><i>CODEC</i><b>H.264 · 30 FPS</b></div>
-</div>
-<div class="alrt" id="rBox"></div><pre class="cmd" id="cmdB"></pre>
-</div>
-</section>
-<section class="cd" style="margin-bottom:12px">
-<div class="fx"><b>3. SKU Maliyet, FFmpeg Süresi ve Ajans Karşılaştırması</b><span class="pl ok">1 USD = 38 TRY</span></div>
-<div class="g2">
-<div class="cbx"><div class="fx"><span>SKU Sayısı</span><b id="skuL">25 SKU</b></div><input type="range" id="skuR" min="1" max="500" value="25" style="width:100%;margin:5px 0" /><div class="fx" id="qBox"></div></div>
-<div class="cbx"><b>Üretim Modu</b><div class="sp"><button type="button" class="mb on" id="mDet"><b>Deterministik</b><span class="mu">0 Kredi · 0 USD</span></button><button type="button" class="mb" id="mHyb"><b>Hibrit Mod</b><span class="mu">1 AI Klip + 9 Kare</span></button></div></div>
-</div>
-<div class="kpis">
-<div class="kpi"><i>FFmpeg Render</i><b id="kTm">1 dk 05 sn</b><em id="kTmS">~2.6 sn/SKU</em></div><div class="kpi"><i>Flow Kredisi</i><b id="kCr">0 Kredi</b><em id="kCrS">0.00 USD (0 TRY)</em></div>
-<div class="kpi"><i>Video Ajansı</i><b id="kAg">1,875 USD</b><em id="kAgS">71,250 TRY</em></div><div class="kpi"><i>Net Tasarruf</i><b id="kSv">1,846 USD</b><em id="kSvS">70,148 TRY</em></div>
-</div>
-<table><thead><tr><th>Kriter</th><th>Deterministik</th><th>Hibrit Flow</th><th>Ajans</th></tr></thead><tbody>
-<tr><td><b>Flow Kredisi</b></td><td>0 Kredi / SKU</td><td id="tHC">10/SKU (250)</td><td>Yok</td></tr>
-<tr><td><b>Değişken Gider</b></td><td>0 USD (0 TRY)</td><td id="tHV">3.50 USD (133 TRY)</td><td id="tAT">1,875 USD (71,250 TRY)</td></tr>
-<tr><td><b>Toplam Süre</b></td><td id="tDT">1 dk 05 sn</td><td id="tHT">4 dk 35 sn</td><td id="tAgT">5-10 Gün</td></tr>
-</tbody></table>
-</section>
-<section>
-<div class="fx" style="margin-bottom:6px"><b>4. Açık Kaynak ve Lisans Paketleri (Polar)</b><span class="pl">Tek Seferlik</span></div>
-<div class="g3">
-<div class="pc"><div><span class="pl ok">Topluluk</span><h3>Açık Kaynak</h3><div class="ptg">0 USD</div><small class="mu">0 TRY · Tek SKU</small><ul class="pul"><li>10 kare FFmpeg şablonu</li><li>Etsy 1080x1080 1:1 -an</li><li>MIT ön-prodüksiyon aracı</li></ul></div><a href="https://buy.polar.sh/polar_cl_SsrkJYbeJ0RjRVVVe5p1PqpbgWQicClRvJZuJ49mf1I" class="buy fr" target="_blank" rel="noopener noreferrer">Ücretsiz İndir — 0 USD</a></div>
-<div class="pc"><div><span class="pl">Mağaza</span><h3>Starter Motor</h3><div class="ptg">29 USD</div><small class="mu">1,102 TRY · Sınırsız SKU</small><ul class="pul"><li>Trendyol 1080x1920 &gt;=8.0sn</li><li>Shopify 1080x1350 4:5 + Etsy</li><li>Toplu klasör + Ken Burns</li></ul></div><a href="https://buy.polar.sh/polar_cl_jtluga8xBzPCnSNrHCZP7VrJY8eNoUdywnMts0N1Sfj" class="buy" target="_blank" rel="noopener noreferrer">Starter — 29 USD</a></div>
-<div class="pc pro"><div><span class="pl wn">Ajans</span><h3>Pro Hibrit</h3><div class="ptg">59 USD</div><small class="mu">2,242 TRY · Ticari Lisans</small><ul class="pul"><li>Tüm pazaryeri profilleri</li><li>Hibrit 1. kare AI + 9 fotoğraf</li><li>CSV rozet + 3 format paralel</li></ul></div><a href="https://buy.polar.sh/polar_cl_xWoqa5mTaK36SEpCFVg240fCkHTgxsr7nNVNj0mkWz5" class="buy pr" target="_blank" rel="noopener noreferrer">Pro — 59 USD</a></div>
-</div>
-</section>
-<footer class="fx"><div>Independent open-source pre-production toolkit — not affiliated with Google LLC</div><nav class="fx"><a href="index.html">index.html</a><a href="about.html">about.html</a><a href="privacy.html">privacy.html</a><a href="terms.html">terms.html</a></nav></footer>
-</div>
-<script>
-(function(){
-var R=38,st={p:"trendyol",play:true,t:0,last:performance.now(),sku:25,mode:"det"},
-PL={
-trendyol:[1080,1920,270,480,"9:16",">=8.0sn","AAC 128k","-c:a aac -b:a 128k","#f97316","Trendyol: 1080x1920 (9:16) ve >=8.0sn zorunlu."],
-shopify:[1080,1350,300,375,"4:5","10.0sn","AAC 128k","-c:a aac -b:a 128k","#10b981","Shopify: Mobil kartta 1080x1350 (4:5) tam alan sağlar."],
-etsy:[1080,1080,300,300,"1:1","10.0sn","Sessiz (-an)","-an","#f59e0b","Etsy: 1080x1080 (1:1) kare ve sessiz (-an) zorunlu."]
-},
-FR=[["01·Vitrin","Tam","#1d4ed8"],["02·Profil","45°","#0f766e"],["03·Doku","Lif","#4338ca"],["04·Dikiş","Detay","#0369a1"],["05·Toka","Metal","#b45309"],["06·İç","Hacim","#047857"],["07·Ölçek","Boy","#9d174d"],["08·Renk","Ton","#52525b"],["09·Duruş","Stil","#0284c7"],["10·Kutu","Kargo","#059669"]];
-function el(i){return document.getElementById(i);}function tx(i,v){el(i).textContent=v;}
-var cv=el("cv"),c=cv.getContext("2d"),tSl=el("tSl");
-function rB(x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h);}
-function fm(n){return Math.round(n).toLocaleString("en-US");}
-function fS(v){var s=Math.round(v),m=Math.floor(s/60),r=s%60;return s<60?s+" sn":m<60?m+" dk "+(r<10?"0"+r:r)+" sn":Math.floor(m/60)+" sa "+(m%60)+" dk";}
-function cmd(){var p=PL[st.p];return "ffmpeg -y "+(st.mode==="hyb"?"-i hero.mp4 ":"")+"-framerate 1 -i sku_%02d.jpg -vf \"scale="+p[0]+":"+p[1]+":force_original_aspect_ratio=increase,crop="+p[0]+":"+p[1]+",zoompan=z='min(zoom+0.0018,1.12)':d=30:s="+p[0]+"x"+p[1]+":fps=30,format=yuv420p\" -t 10.0 -r 30 -c:v libx264 -crf 21 "+p[7]+" out_"+st.p+".mp4";}
-function scn(f,pr){
-var w=cv.width,h=cv.height,bw=Math.min(w,h)*.44,bh=bw*.88;
-c.save();c.translate(w/2,h*.47);c.scale(1+pr*.08,1+pr*.08);
-var g=c.createLinearGradient(-w/2,-h/2,w/2,h/2);g.addColorStop(0,"#0f172a");g.addColorStop(1,f[2]);
-c.fillStyle=g;c.fillRect(-w*.6,-h*.6,w*1.2,h*1.2);c.strokeStyle="#38bdf8";c.lineWidth=3;c.fillStyle="rgba(255,255,255,.1)";
-rB(-bw/2,-bh/2,bw,bh,14);c.fill();c.stroke();c.beginPath();c.arc(0,-bh/2,bw*.22,Math.PI,0,false);c.stroke();
-c.fillStyle="#38bdf8";rB(-bw*.34,-bh*.12,bw*.68,bh*.24,7);c.fill();
-c.fillStyle="#0b0f17";c.font="bold 11px sans-serif";c.textAlign="center";c.fillText("HIZLI KARGO",0,4);c.restore();
-}
-function draw(){
-var p=PL[st.p],w=cv.width,h=cv.height,t=Math.min(9.999,Math.max(0,st.t)),ix=Math.floor(t),lp=t-ix,f=FR[ix];
-c.clearRect(0,0,w,h);scn(f,lp);if(lp>.82&&ix<9){c.save();c.globalAlpha=(lp-.82)/.18;scn(FR[ix+1],0);c.restore();}
-c.fillStyle="rgba(7,10,16,.82)";rB(10,10,w-20,26,7);c.fill();rB(10,h-58,w-20,48,8);c.fill();
-c.fillStyle=p[8];c.beginPath();c.arc(20,23,4,0,Math.PI*2);c.fill();
-c.fillStyle="#f8fafc";c.font="600 10.5px sans-serif";c.textAlign="left";
-c.fillText(st.p.toUpperCase()+" "+p[0]+"x"+p[1]+" ("+p[4]+")"+(st.p==="etsy"?" -an":st.p==="trendyol"?" >=8.0sn":""),29,27);
-c.fillStyle="#38bdf8";c.font="700 11px sans-serif";c.fillText(f[0]+" - "+f[1],18,h-41);
-c.fillStyle="#cbd5e1";c.font="10px sans-serif";c.fillText(st.mode==="hyb"&&ix===0?"Hibrit: Kare #1 AI":"Deterministik Ken Burns",18,h-26);
-c.fillStyle="rgba(255,255,255,.16)";c.fillRect(18,h-17,w-36,4);c.fillStyle="#34d399";c.fillRect(18,h-17,(w-36)*(t/10),4);
-tx("tRd",t.toFixed(1)+"s/10s");for(var i=0;i<10;i++)el("fc"+i).className="fc"+(i===ix?" on":"");
-}
-function syncP(){
-var p=PL[st.p];cv.width=p[2];cv.height=p[3];
-document.querySelectorAll(".pb").forEach(function(b){b.className="pb"+(b.dataset.p===st.p?" on":"");});
-tx("rBdg",p[0]+"x"+p[1]+" · "+p[4]+" · 10.0sn");tx("sRes",p[0]+"x"+p[1]+" ("+p[4]+")");
-tx("sDur","10.0sn ("+p[5]+")");tx("sAud",p[6]);tx("rBox",p[9]);tx("cmdB",cmd());draw();
-}
-function syncC(){
-var s=st.sku,dS=s*2.6,hS=s*11,hCr=s*10,hU=s*.14,agU=s*75,lic=st.mode==="det"?29:59,vU=st.mode==="det"?0:hU,sv=Math.max(0,agU-(lic+vU));
-tx("skuL",s+" SKU");tx("kTm",fS(st.mode==="det"?dS:hS));tx("kTmS",st.mode==="det"?"~2.6 sn/SKU":"~11 sn/SKU");
-tx("kCr",fm(st.mode==="det"?0:hCr)+" Kredi");tx("kCrS",vU.toFixed(2)+" USD ("+fm(vU*R)+" TRY)");
-tx("kAg",fm(agU)+" USD");tx("kAgS",fm(agU*R)+" TRY");tx("kSv",fm(sv)+" USD");tx("kSvS",fm(sv*R)+" TRY ("+lic+" USD)");
-tx("tHC","10/SKU ("+fm(hCr)+")");tx("tHV",hU.toFixed(2)+" USD ("+fm(hU*R)+" TRY)");
-tx("tAT",fm(agU)+" USD ("+fm(agU*R)+" TRY)");tx("tDT",fS(dS));tx("tHT",fS(hS));
-tx("tAgT",s<=25?"5-10 Gün":s<=100?"10-21 Gün":"3-6 Hafta");tx("cmdB",cmd());
-}
-FR.forEach(function(f,k){var d=document.createElement("div");d.className="fc"+(k===0?" on":"");d.id="fc"+k;d.innerHTML="<b>"+f[0]+"</b><small>"+f[1]+"</small>";d.onclick=function(){st.t=k+.05;tSl.value=st.t.toFixed(2);draw();};el("fSt").appendChild(d);});
-[10,25,50,100,250,500].forEach(function(n){var b=document.createElement("button");b.type="button";b.className="bs";b.textContent=n;b.onclick=function(){st.sku=n;el("skuR").value=n;syncC();};el("qBox").appendChild(b);});
-document.querySelectorAll(".pb").forEach(function(b){b.onclick=function(){st.p=b.dataset.p;syncP();};});
-el("pBtn").onclick=function(){st.play=!st.play;this.textContent=st.play?"Duraklat":"Oynat";};
-el("rBtn").onclick=function(){st.t=0;tSl.value=0;draw();};tSl.oninput=function(){st.t=+this.value||0;draw();};
-el("cBtn").onclick=function(){var b=this;if(navigator.clipboard)navigator.clipboard.writeText(el("cmdB").textContent).then(function(){b.textContent="OK!";setTimeout(function(){b.textContent="Kopyala";},1200);});};
-el("skuR").oninput=function(){st.sku=+this.value||1;syncC();};
-el("mDet").onclick=function(){st.mode="det";this.className="mb on";el("mHyb").className="mb";draw();syncC();};
-el("mHyb").onclick=function(){st.mode="hyb";this.className="mb on";el("mDet").className="mb";draw();syncC();};
-function loop(now){var dt=(now-st.last)/1e3;st.last=now;if(st.play){st.t=(st.t+dt)%10;tSl.value=st.t.toFixed(2);draw();}requestAnimationFrame(loop);}
-syncP();syncC();requestAnimationFrame(loop);
-})();
-</script>
+<body class="min-h-screen antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Independent Open-Source Notice -->
+  <div class="bg-slate-950/90 border-b border-slate-800/80 text-xs text-slate-400 py-2 px-4 text-center">
+    <span id="discText">Bağımsız açık kaynaklı ön-prodüksiyon stüdyosu (MIT) — Google LLC ile bağlantılı değildir veya desteklenmez.</span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-[#060912]/90 backdrop-blur-xl border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-sky-500 flex items-center justify-center text-slate-950 font-extrabold shadow-lg shadow-emerald-500/20">
+          FS
+        </div>
+        <div>
+          <div class="font-bold text-sm sm:text-base tracking-tight text-white flex items-center gap-2">
+            Flow ShotSpec Studio <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">v2.0</span>
+          </div>
+          <div id="navSub" class="text-[11px] text-slate-400 hidden sm:block">2.5 Kelime/Sn Diyalog Bölücü • %86 Kredi Tasarrufu</div>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+        <button type="button" data-tab="studio" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 transition">Stüdyo &amp; Bölücü</button>
+        <button type="button" data-tab="proof" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Önce / Sonra Kanıtı</button>
+        <button type="button" data-tab="ecom" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">E-Ticaret 3-Dikey</button>
+        <button type="button" data-tab="pricing" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">%86 Hesaplayıcı &amp; Paketler</button>
+        <button type="button" data-tab="links" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition">Canlı Linkler &amp; Hibe</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="langBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 border border-slate-700 text-slate-200 hover:border-sky-400 transition">
+          TR / EN
+        </button>
+        <a href="https://buy.polar.sh/polar_cl_SsrkJYbeJ0RjRVVVe5p1PqpbgWQicClRvJZuJ49mf1I" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition shadow-md shadow-emerald-500/20">
+          0 USD Starter İndir
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Tab Scroller -->
+    <div class="md:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-slate-800/70 bg-slate-950/70">
+      <button type="button" data-tab="studio" class="nav-tab shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950">Stüdyo</button>
+      <button type="button" data-tab="proof" class="nav-tab shrink-0 px-3 py-1 rounded-lg text-xs font-semibold text-slate-300">Önce/Sonra</button>
+      <button type="button" data-tab="ecom" class="nav-tab shrink-0 px-3 py-1 rounded-lg text-xs font-semibold text-slate-300">E-Ticaret</button>
+      <button type="button" data-tab="pricing" class="nav-tab shrink-0 px-3 py-1 rounded-lg text-xs font-semibold text-slate-300">Paketler</button>
+      <button type="button" data-tab="links" class="nav-tab shrink-0 px-3 py-1 rounded-lg text-xs font-semibold text-slate-300">Canlı Linkler</button>
+    </div>
+  </header>
+
+  <!-- Hidden source images for 60fps Studio Canvas Player -->
+  <div class="hidden" aria-hidden="true">
+    <img id="srcImg0" src="assets/hero_lamp.jpg" alt="Smart Desk Lamp Studio" />
+    <img id="srcImg1" src="assets/ecom_serum.jpg" alt="Botanical Serum Studio" />
+    <img id="srcImg2" src="assets/erdos_graph.jpg" alt="Sapphire Graph Lattice" />
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-semibold text-xs shadow-xl">
+    Panoya kopyalandı!
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- TAB 1: STUDIO & LIVE SPLITTER -->
+    <section id="view-studio" class="hidden space-y-10">
+      <!-- Hero Grid with Live 60fps Motion Player -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="heroBadge">5 Aralık 2026 Veo 3.1 Lite &amp; Omni Flash 1.2 Uyumlu</span>
+          </div>
+          <h1 id="heroTitle" class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.12] text-white">
+            Sesi Kesilmeyen, <span class="bg-gradient-to-r from-emerald-400 to-sky-400 bg-clip-text text-transparent">%86 Kredi Tasarruflu</span> Sinematik ShotSpec Stüdyosu
+          </h1>
+          <p id="heroDesc" class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Ham istemlerde 8 saniyelik klibe 30+ kelime sığdırmaya çalışmak diyaloğu yarıda keser ve kredileri yakar. Metninizi <b>2.5 kelime/sn</b> hızında 4sn, 6sn ve 8sn (&lt;10sn ücretsiz 1080p upscale) bloklara ayırın; hem JSON hem SRT altyazıyı anında indirin.
+          </p>
+          <div class="grid grid-cols-3 gap-3 pt-1">
+            <div class="glass rounded-xl p-3">
+              <div class="text-emerald-400 font-extrabold text-xl">14 kr</div>
+              <div class="text-[11px] text-slate-400">Sahne Başı (Eski: 100 kr)</div>
+            </div>
+            <div class="glass rounded-xl p-3">
+              <div class="text-sky-400 font-extrabold text-xl">0 kr</div>
+              <div class="text-[11px] text-slate-400">&lt;10sn 1080p Upscale</div>
+            </div>
+            <div class="glass rounded-xl p-3">
+              <div class="text-amber-300 font-extrabold text-xl">16:9+9:16</div>
+              <div class="text-[11px] text-slate-400">Çift Oran Güvenli Kadraj</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="#splitterCard" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition shadow-lg shadow-emerald-500/20">
+              Canlı Bölücüyü Dene
+            </a>
+            <button type="button" id="goPacksBtn" class="px-5 py-2.5 rounded-xl font-bold text-sm bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 transition">
+              Canlı Paketleri Gör (0 / 29 / 59 USD)
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Interactive 60fps Studio Canvas Showcase -->
+        <div class="lg:col-span-7 glass-strong rounded-2xl p-3 sm:p-4 shadow-2xl">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-bold mono">CANLI STÜDYO ÖNİZLEME • 60 FPS</span>
+              <span id="sceneLabel" class="text-xs text-slate-300 font-medium">Sahne 1/3 • Akıllı Masa Lambası</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="toggleCropBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/30 transition">
+                9:16 Vizör: AÇIK
+              </button>
+              <button type="button" id="audioBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-400/30 transition">
+                Ses: KAPALI
+              </button>
+              <button type="button" id="playPauseBtn" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950 font-bold transition">
+                Duraklat
+              </button>
+            </div>
+          </div>
+
+          <div class="relative rounded-xl overflow-hidden bg-slate-950 aspect-video border border-slate-800">
+            <canvas id="studioCanvas" width="960" height="540" class="w-full h-full block"></canvas>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-3">
+            <button type="button" data-scene="0" class="scene-btn p-2 rounded-xl text-left border border-emerald-500/60 bg-emerald-500/10 transition">
+              <div class="text-[11px] font-bold text-emerald-300">01 • Masa Lambası</div>
+              <div class="text-[11px] text-slate-400 truncate">6.0sn • 15 klm • 5 Kredi</div>
+            </button>
+            <button type="button" data-scene="1" class="scene-btn p-2 rounded-xl text-left border border-slate-800 bg-slate-900/70 hover:border-slate-700 transition">
+              <div class="text-[11px] font-bold text-slate-200">02 • E-Ticaret Serum</div>
+              <div class="text-[11px] text-slate-400 truncate">8.0sn • 9:16 Safe Crop</div>
+            </button>
+            <button type="button" data-scene="2" class="scene-btn p-2 rounded-xl text-left border border-slate-800 bg-slate-900/70 hover:border-slate-700 transition">
+              <div class="text-[11px] font-bold text-slate-200">03 • Erdős #642 v61</div>
+              <div class="text-[11px] text-slate-400 truncate">137/199 UNSAT • Hibe</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      
+      <!-- Real 1080p 30fps Stereo MP4 Video Masters -->
+      <div class="glass rounded-2xl p-5 sm:p-7 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Gerçek 1080p 30fps Hareketli + Stereo Sesli MP4 Çıktıları</span>
+            <h2 class="text-xl font-bold text-white mt-0.5">Doğrudan Tarayıcıda İzleyin veya İndirin</h2>
+          </div>
+          <span class="text-xs text-slate-400 mono">H.264 1920x1080 • 30fps • Stereo AAC 160kbps</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
+            <video controls preload="metadata" poster="assets/hero_lamp.jpg" class="w-full rounded-lg aspect-video bg-black">
+              <source src="assets/studio_showcase_1080p_30fps.mp4" type="video/mp4" />
+            </video>
+            <div class="flex items-center justify-between px-1 text-xs">
+              <span class="font-bold text-white">01 • Stüdyo &amp; E-Ticaret 3-Sahne Fragmanı (15sn)</span>
+              <a href="assets/studio_showcase_1080p_30fps.mp4" download class="text-emerald-400 hover:underline font-semibold">MP4 İndir</a>
+            </div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3 space-y-2.5">
+            <video controls preload="metadata" poster="assets/erdos_graph.jpg" class="w-full rounded-lg aspect-video bg-black">
+              <source src="assets/erdos642_v61_1080p_30fps.mp4" type="video/mp4" />
+            </video>
+            <div class="flex items-center justify-between px-1 text-xs">
+              <span class="font-bold text-white">02 • Erdős #642 &amp; #983 v61 Kinetik Hibe Fragmanı (12sn)</span>
+              <a href="assets/erdos642_v61_1080p_30fps.mp4" download class="text-sky-400 hover:underline font-semibold">MP4 İndir</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Dialogue-to-ShotSpec Splitter -->
+      <div id="splitterCard" class="glass rounded-2xl p-5 sm:p-7 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/80 pb-4">
+          <div>
+            <h2 class="text-xl font-bold text-white">Canlı Diyalog &rarr; ShotSpec JSON &amp; SRT Bölücü</h2>
+            <p class="text-xs sm:text-sm text-slate-400">2.5 kelime/sn konuşma hızıyla metni cümle bütünlüğünü bozmadan kliplere böler ve ücretsiz 1080p sınırını korur.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-preset="tr_lamp" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">TR Masa Lambası</button>
+            <button type="button" data-preset="en_saas" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">EN SaaS Launch</button>
+            <button type="button" data-preset="tr_serum" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">TR Kozmetik Reels</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 space-y-4">
+            <div>
+              <label for="scriptInput" class="block text-xs font-semibold text-slate-300 mb-1.5">Sahne Diyaloğu / Seslendirme Metni</label>
+              <textarea id="scriptInput" rows="4" class="w-full rounded-xl bg-slate-950/90 border border-slate-800 focus:border-emerald-400 focus:outline-none p-3.5 text-sm text-slate-100 leading-relaxed">Yeni akıllı masa lambası çalışma alanınızı dönüştürür. Gün ışığı sensörü göz yorgunluğunu azaltır. Kablosuz şarj tabanı kablo karmaşasına son verir.</textarea>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label for="slotMode" class="block text-xs font-semibold text-slate-400 mb-1">Hedef Klip Süresi</label>
+                <select id="slotMode" class="w-full rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-xs font-medium text-slate-200">
+                  <option value="auto" selected>Akıllı &lt;10sn (Ücretsiz 1080p)</option>
+                  <option value="4">4 Saniye (Maks 10 klm)</option>
+                  <option value="6">6 Saniye (Maks 15 klm)</option>
+                  <option value="8">8 Saniye (Maks 20 klm)</option>
+                  <option value="15">15 Saniye (Maks 37 klm)</option>
+                </select>
+              </div>
+              <div>
+                <label for="previewRes" class="block text-xs font-semibold text-slate-400 mb-1">Omni Flash 1.2 Test</label>
+                <select id="previewRes" class="w-full rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-xs font-medium text-slate-200">
+                  <option value="360p">360p Hızlı Blokaj (2 kr)</option>
+                  <option value="720p" selected>720p Işık Testi (3 kr)</option>
+                </select>
+              </div>
+              <div>
+                <label for="aspectSel" class="block text-xs font-semibold text-slate-400 mb-1">Kadraj Çıktısı</label>
+                <select id="aspectSel" class="w-full rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-xs font-medium text-slate-200">
+                  <option value="dual" selected>16:9 + 9:16 Çift Master</option>
+                  <option value="16:9">16:9 Yatay (YouTube/Web)</option>
+                  <option value="9:16">9:16 Dikey (Reels/TikTok)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
+                <div class="text-[11px] text-slate-400">Toplam Süre</div>
+                <div id="kpiWords" class="text-sm font-bold text-white mt-0.5">20 klm • 8.0sn</div>
+              </div>
+              <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
+                <div class="text-[11px] text-slate-400">Veo 3.1 Lite</div>
+                <div id="kpiClips" class="text-sm font-bold text-emerald-400 mt-0.5">2 klip • 10 kr</div>
+              </div>
+              <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
+                <div class="text-[11px] text-slate-400">1080p Upscale</div>
+                <div id="kpiUpscale" class="text-sm font-bold text-sky-400 mt-0.5">%100 Ücretsiz</div>
+              </div>
+              <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3">
+                <div class="text-[11px] text-slate-400">Apify PPE Doğrulama</div>
+                <div id="kpiPpe" class="text-sm font-bold text-amber-300 mt-0.5">0.10 USD</div>
+              </div>
+            </div>
+
+            <div id="clipsList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+                <button type="button" data-out="json" class="out-tab px-3 py-1 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950">ShotSpec JSON</button>
+                <button type="button" data-out="srt" class="out-tab px-3 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white">.SRT Altyazı</button>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" id="copyOutBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+                  Kopyala
+                </button>
+                <button type="button" id="downloadOutBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30">
+                  Dosya İndir
+                </button>
+              </div>
+            </div>
+            <pre id="codeOutput" class="mono text-xs leading-relaxed bg-slate-950 border border-slate-800 rounded-xl p-4 text-sky-200 overflow-auto flex-1 min-h-[280px] max-h-[380px]"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BEFORE / AFTER VISUAL TIMELINE PROOF -->
+    <section id="view-proof" class="hidden space-y-8">
+      <div class="glass rounded-2xl p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Somut Mühendislik Kanıtı</span>
+          <h2 class="text-2xl font-extrabold text-white mt-1">Neden Ham İstem Kredi Yakar, ShotSpec %86 Kurtarır?</h2>
+          <p class="text-sm text-slate-300 mt-1">33 kelimelik (13.2 saniye konuşma süreli) bir ürün tanıtım metninin 8 saniyelik tek klibe zorlanması ile ShotSpec 6sn + 8sn bölünmesinin zaman çizelgesi karşılaştırması:</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="rounded-2xl bg-rose-950/25 border border-rose-500/35 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300">ÖNCE • Ham İstem (Plansız Üretim)</span>
+              <span class="mono text-xs font-bold text-rose-400">100 Kredi / Sahne</span>
+            </div>
+            <p class="text-xs text-slate-300">33 kelime doğrudan 8 saniyelik Veo klibine yazıldığında ses 20. kelimede bıçak gibi kesilir; ışık hatası yüzünden 2 kez tam pahalı render alınır.</p>
+            <div class="bg-slate-950 rounded-xl p-3.5 border border-rose-500/20 space-y-2">
+              <div class="flex justify-between text-[11px] mono text-slate-400"><span>0.0sn</span><span>8.0sn SINIR (SES KESİLDİ!)</span><span>13.2sn</span></div>
+              <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden flex">
+                <div class="bg-emerald-500/70 h-full" style="width:60%"></div>
+                <div class="bg-rose-500 h-full animate-pulse" style="width:40%"></div>
+              </div>
+              <p class="mono text-xs text-rose-300">"...göz yorgunluğunu azaltır. Kablosuz şarj tabanı kablo karmaşasına—" [KESİLDİ]</p>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-emerald-950/25 border border-emerald-500/40 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300">SONRA • ShotSpec Deterministik Hat</span>
+              <span class="mono text-xs font-bold text-emerald-300">14 Kredi / Sahne (%86 Tasarruf)</span>
+            </div>
+            <p class="text-xs text-slate-300">Metin cümle sınırından 6sn (15 klm) + 8sn (18 klm) olarak ikiye ayrılır; önce Omni Flash 1.2 (720p) ile ışık doğrulanır, tek seferde Veo 3.1 Lite + ücretsiz 1080p upscale alınır.</p>
+            <div class="bg-slate-950 rounded-xl p-3.5 border border-emerald-500/25 space-y-2">
+              <div class="flex justify-between text-[11px] mono text-emerald-300"><span>Klip #1: 6.0sn (15 klm)</span><span>Klip #2: 7.2sn &le; 8sn (18 klm)</span></div>
+              <div class="w-full h-3 rounded-full bg-slate-900 overflow-hidden flex gap-1">
+                <div class="bg-emerald-400 h-full rounded-l-full" style="width:45%"></div>
+                <div class="bg-sky-400 h-full rounded-r-full" style="width:55%"></div>
+              </div>
+              <p class="mono text-xs text-emerald-200">✓ Sıfır kelime kaybı • ✓ &lt;10sn Ücretsiz 1080p • ✓ Otomatik .SRT zaman damgası</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: E-COMMERCE 3-VERTICAL SHOWCASE -->
+    <section id="view-ecom" class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-400">Pazaryeri Uyumlu Ürün Stüdyosu</span>
+          <h2 class="text-2xl font-extrabold text-white mt-1">Shopify, Trendyol ve Etsy İçin 3 Dikey Hazır Şablon</h2>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" data-mp="all" class="mp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-500 text-slate-950">Tümü (3)</button>
+          <button type="button" data-mp="shopify" class="mp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">Shopify 16:9+9:16</button>
+          <button type="button" data-mp="trendyol" class="mp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">Trendyol 9:16</button>
+          <button type="button" data-mp="etsy" class="mp-filter px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">Etsy Sessiz Döngü</button>
+        </div>
+      </div>
+
+      <div id="ecomGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- TAB 4: 86% CALCULATOR & LIVE PACKAGES -->
+    <section id="view-pricing" class="hidden space-y-8">
+      <!-- Interactive Savings Calculator -->
+      <div class="glass rounded-2xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <h2 class="text-xl font-extrabold text-white">Canlı Aylık Kredi &amp; Maliyet Hesaplayıcısı</h2>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-slate-300">Aylık Final Klip Sayısı</span>
+              <span id="calcClipsVal" class="text-emerald-400 font-bold">60 Klip</span>
+            </div>
+            <input type="range" id="calcClips" min="10" max="300" step="10" value="60" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span class="text-slate-300">Sahne Başına Önizleme Denemesi (Omni Flash 1.2)</span>
+              <span id="calcDraftsVal" class="text-sky-400 font-bold">3 Deneme</span>
+            </div>
+            <input type="range" id="calcDrafts" min="1" max="5" step="1" value="3" class="w-full" />
+          </div>
+          <div>
+            <label for="calcDur" class="block text-xs font-semibold text-slate-300 mb-1">Klip Uzunluğu</label>
+            <select id="calcDur" class="w-full rounded-xl bg-slate-950 border border-slate-800 p-2.5 text-xs text-slate-200">
+              <option value="8" selected>4sn / 6sn / 8sn (&lt;10sn Ücretsiz 1080p Upscale)</option>
+              <option value="15">15sn Uzun Sahne (+4 Kredi Upscale)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Eski Doğrudan Üretim</div>
+            <div id="outOldCr" class="text-2xl font-extrabold text-rose-400 mt-1">6,000 kr</div>
+          </div>
+          <div class="bg-slate-950 border border-emerald-500/40 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">ShotSpec + Veo 3.1 Lite</div>
+            <div id="outNewCr" class="text-2xl font-extrabold text-emerald-400 mt-1">840 kr</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Korunan Net Kredi</div>
+            <div id="outSavedCr" class="text-2xl font-extrabold text-sky-400 mt-1">5,160 kr (%86)</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Aynı Bütçeyle Ekstra Klip</div>
+            <div id="outExtraClips" class="text-2xl font-extrabold text-amber-300 mt-1">+368 Klip</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Polar.sh Digital Kits -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-6 flex flex-col justify-between border-emerald-500/50">
+          <div class="space-y-3">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300">ANINDA ÜCRETSİZ İNDİR</span>
+            <h3 class="text-lg font-bold text-white">Free Starter Sample</h3>
+            <div class="text-3xl font-extrabold text-white">0 USD</div>
+            <ul class="space-y-2 text-xs text-slate-300 pt-2">
+              <li>✓ Örnek ShotSpec JSON + Çevrimdışı Python Linter</li>
+              <li>✓ 2.5 kelime/sn TR/EN hız kılavuzu ve SRT şablonu</li>
+              <li>✓ MIT açık kaynak CLI doğrulayıcı</li>
+            </ul>
+          </div>
+          <a href="https://buy.polar.sh/polar_cl_SsrkJYbeJ0RjRVVVe5p1PqpbgWQicClRvJZuJ49mf1I" target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-bold text-xs text-center block transition">
+            Polar.sh Üzerinden İndir (0 USD)
+          </a>
+        </div>
+
+        <div class="glass-strong rounded-2xl p-6 flex flex-col justify-between">
+          <div class="space-y-3">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300">STÜDYO &amp; E-TİCARET KİTİ</span>
+            <h3 class="text-lg font-bold text-white">Studio &amp; E-Com Kit</h3>
+            <div class="text-3xl font-extrabold text-sky-300">29 USD</div>
+            <ul class="space-y-2 text-xs text-slate-300 pt-2">
+              <li>✓ 8 modüllü E-Ticaret + SaaS ShotSpec üreteci</li>
+              <li>✓ Shopify, Trendyol ve Etsy çift oran (16:9 + 9:16) şablonları</li>
+              <li>✓ Otomatik EN/TR .SRT zaman damgası derleyicisi</li>
+            </ul>
+          </div>
+          <a href="https://buy.polar.sh/polar_cl_jtluga8xBzPCnSNrHCZP7VrJY8eNoUdywnMts0N1Sfj" target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-xs text-center block transition">
+            Studio Kit Satın Al (29 USD)
+          </a>
+        </div>
+
+        <div class="glass rounded-2xl p-6 flex flex-col justify-between">
+          <div class="space-y-3">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300">AJANS &amp; 30-SKU PAKETİ</span>
+            <h3 class="text-lg font-bold text-white">Agency 60-Clip Master Pack</h3>
+            <div class="text-3xl font-extrabold text-white">59 USD</div>
+            <ul class="space-y-2 text-xs text-slate-300 pt-2">
+              <li>✓ 60 klip B-Roll katalog üreteci + 30-SKU toplu paketleyici</li>
+              <li>✓ Apify PPE (0.05 USD/event) Docker &amp; şema doğrulayıcı</li>
+              <li>✓ 125 stok video CSV meta veri üreteci</li>
+            </ul>
+          </div>
+          <a href="https://buy.polar.sh/polar_cl_xWoqa5mTaK36SEpCFVg240fCkHTgxsr7nNVNj0mkWz5" target="_blank" rel="noopener noreferrer" class="mt-6 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-bold text-xs text-center block transition">
+            Master Pack Satın Al (59 USD)
+          </a>
+        </div>
+      </div>
+
+      <!-- B2B Fixed-Scope Service Tiers -->
+      <div class="glass rounded-2xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-base font-bold text-white">Anahtar Teslim Eşzamansız Stüdyo Prodüksiyon Paketleri (Upwork / Contra)</h3>
+          <span class="text-xs text-emerald-300 font-medium">Sıfır Toplantı • %100 Eşzamansız Milestone Teslim</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-1.5">
+            <div class="text-slate-400 font-bold">STARTER • 72 Saat SLA</div>
+            <div class="text-xl font-extrabold text-white">220 USD</div>
+            <div class="text-slate-300">15 adet 1080p/4K B-Roll klip + senkron EN/TR .SRT altyazı dosyası.</div>
+          </div>
+          <div class="bg-slate-950/90 border border-emerald-500/40 rounded-xl p-4 space-y-1.5">
+            <div class="text-emerald-400 font-bold">STANDARD • 5 Gün SLA</div>
+            <div class="text-xl font-extrabold text-emerald-300">349 USD</div>
+            <div class="text-slate-300">30sn SaaS veya ürün lansman fragmanı (16:9 yatay + 9:16 dikey çift master).</div>
+          </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 space-y-1.5">
+            <div class="text-amber-300 font-bold">SCALE • 7 Gün SLA</div>
+            <div class="text-xl font-extrabold text-white">590 USD</div>
+            <div class="text-slate-300">30-SKU çoklu pazaryeri e-ticaret ürün videosu paketi veya 60sn marka filmi.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: VERIFIED LIVE LINKS & GRANT HUB -->
+    <section id="view-links" class="hidden space-y-6">
+      <div class="glass rounded-2xl p-6 sm:p-8 space-y-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Tek Tıkla Kopyala &amp; Doğrula</span>
+          <h2 class="text-2xl font-extrabold text-white mt-1">Canlı Vitrin, Polar.sh, GitHub Releases ve Hibe Bağlantı Merkezi</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Sohbet arayüzlerinde link kırılmasını önlemek için tüm canlı adresler burada tam URL olarak listelenir; tek tıkla kopyalayabilir veya yeni sekmede açabilirsiniz.</p>
+        </div>
+        <div id="linksContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800/80 bg-slate-950/80 mt-12 py-6 px-4 text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div>Flow ShotSpec Studio v2.0 • MIT Açık Kaynak • 44/44 Birim Testi Doğrulandı</div>
+      <div class="flex flex-wrap gap-4">
+        <button type="button" data-tab="studio" class="footer-nav hover:text-white">Stüdyo</button>
+        <button type="button" data-tab="proof" class="footer-nav hover:text-white">Önce/Sonra</button>
+        <button type="button" data-tab="pricing" class="footer-nav hover:text-white">Paketler</button>
+        <button type="button" data-tab="links" class="footer-nav hover:text-white">Canlı Bağlantılar</button>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var state = {
+        lang: 'tr',
+        tab: 'ecom',
+        sceneIdx: 0,
+        playing: true,
+        showCrop916: true,
+        audioOn: false,
+        outFormat: 'json',
+        mpFilter: 'all'
+      };
+
+      var PRESETS = {
+        tr_lamp: "Yeni akıllı masa lambası çalışma alanınızı dönüştürür. Gün ışığı sensörü göz yorgunluğunu azaltır. Kablosuz şarj tabanı kablo karmaşasına son verir.",
+        en_saas: "Stop burning video credits on cut-off dialogue. Preview studio lighting at 720p, lock exact pacing at two point five words per second, and unlock free 1080p upscale.",
+        tr_serum: "Saf botanik kehribar serum cildinize doğal ışıltı kazandırır. Hafif dokusu saniyeler içinde emilir. Gün boyu yoğun nem bariyeri sağlar."
+      };
+
+      var SCENES = [
+        {
+          imgId: 'srcImg0',
+          labelTr: 'Sahne 1/3 • Akıllı Masa Lambası (65mm Stüdyo)',
+          labelEn: 'Scene 1/3 • Smart Desk Lamp (65mm Studio)',
+          slot: '6.0s Slot • 5 Credits',
+          words: ['Yeni', 'akıllı', 'masa', 'lambası', 'çalışma', 'alanınızı', 'sıcak', 'gün', 'ışığıyla', 'dönüştürür.'],
+          z0: 1.0, z1: 1.12, px: 0.05, py: -0.03
+        },
+        {
+          imgId: 'srcImg1',
+          labelTr: 'Sahne 2/3 • Botanik Serum (16:9 + 9:16 E-Ticaret)',
+          labelEn: 'Scene 2/3 • Botanical Serum (16:9 + 9:16 E-Com)',
+          slot: '8.0s Slot • 1080p FREE',
+          words: ['Saf', 'botanik', 'kehribar', 'serum', 'cildinize', 'doğal', 'altın', 'ışıltı', 'kazandırır.'],
+          z0: 1.12, z1: 1.0, px: -0.04, py: 0.04
+        },
+        {
+          imgId: 'srcImg2',
+          labelTr: 'Sahne 3/3 • Erdős #642 v61 (137/199 UNSAT Kristal Graf)',
+          labelEn: 'Scene 3/3 • Erdos #642 v61 (137/199 UNSAT Graph)',
+          slot: 'Open Math OS v61 • MIT',
+          words: ['Ondört', 'köşeli', 'safir', 'graf', 'kafesinde', 'yüz', 'otuz', 'yedi', 'durum', 'elendi.'],
+          z0: 1.0, z1: 1.15, px: 0.03, py: -0.02
+        }
+      ];
+
+      var ECOM_ITEMS = [
+        {
+          id: 'lamp',
+          mp: ['shopify', 'trendyol'],
+          imgId: 'srcImg0',
+          badge: 'Shopify & Trendyol • 16:9 + 9:16',
+          title: 'Akıllı Masa Lambası Lansman Paketi',
+          spec: '6sn + 8sn (2 Klip = 10 Kredi) • Ücretsiz 1080p',
+          prompt: '65mm anamorphic studio tabletop shot, matte black smart desk lamp with warm amber LED glow, smooth dolly-in, 24fps.'
+        },
+        {
+          id: 'serum',
+          mp: ['shopify', 'trendyol', 'etsy'],
+          imgId: 'srcImg1',
+          badge: 'Kozmetik Reels / TikTok • 9:16 Safe',
+          title: 'Botanik Kehribar Serum Makro Reel',
+          spec: '8sn Tek Klip (5 Kredi) • Su Halkası & Altın Rim Işık',
+          prompt: 'Macro commercial beauty shot of amber glass dropper bottle on dark wet slate with golden ripples, crisp reflections.'
+        },
+        {
+          id: 'crystal',
+          mp: ['shopify', 'etsy'],
+          imgId: 'srcImg2',
+          badge: 'Tasarım & Bilim Vitrin • 16:9 Master',
+          title: 'Safir Geometrik Kafes & Hibe Fragmanı',
+          spec: '4sn + 8sn (10 Kredi) • Sıfır Halüsinasyon Telemetri',
+          prompt: 'Macro studio shot of glowing sapphire crystal 14-vertex geometric lattice with golden fibers on dark obsidian.'
+        }
+      ];
+
+      var LIVE_LINKS = [
+        { title: 'Canlı GitHub Pages Stüdyo Vitrini', tag: 'CANLI WEB', url: 'https://alpalbayrak91-boop.github.io/flow-shotspec-studio/' },
+        { title: 'Polar.sh — Free Starter Sample (0 USD)', tag: '0 USD İNDİR', url: 'https://buy.polar.sh/polar_cl_SsrkJYbeJ0RjRVVVe5p1PqpbgWQicClRvJZuJ49mf1I' },
+        { title: 'Polar.sh — Studio & E-Com Kit (29 USD)', tag: '29 USD KİT', url: 'https://buy.polar.sh/polar_cl_jtluga8xBzPCnSNrHCZP7VrJY8eNoUdywnMts0N1Sfj' },
+        { title: 'Polar.sh — Agency 60-Clip Master Pack (59 USD)', tag: '59 USD AJANS', url: 'https://buy.polar.sh/polar_cl_xWoqa5mTaK36SEpCFVg240fCkHTgxsr7nNVNj0mkWz5' },
+        { title: 'GitHub Açık Kaynak Depo (MIT • 44/44 Test)', tag: 'GITHUB REPO', url: 'https://github.com/alpalbayrak91-boop/flow-shotspec-studio' },
+        { title: 'Erdős #642 v1.1.0 Kanıt & Fragman Paketi', tag: 'BİLİM / HİBE', url: 'https://github.com/alpalbayrak91-boop/erdos642-ces/releases/tag/v1.1.0' },
+        { title: 'ProofGate v2.0.0 Doğrulama Kapısı Release', tag: 'GITHUB RELEASE', url: 'https://github.com/alpalbayrak91-boop/proofgate/releases/tag/v2.0.0' },
+        { title: 'AI for Math Fund (14 Aralık 2026 Öncesi Başvuru)', tag: '100K USD HİBE', url: 'https://grantedai.com/grants/ai-for-math-grants-renaissance-philanthropy-and-xtx-markets-f91f7971' }
+      ];
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('hidden');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(function () { t.classList.add('hidden'); }, 1800);
+      }
+
+      function copyText(txt) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { showToast('Panoya kopyalandı ✓'); }).catch(function () { fallbackCopy(txt); });
+        } else {
+          fallbackCopy(txt);
+        }
+      }
+
+      function fallbackCopy(txt) {
+        var ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Panoya kopyalandı ✓'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      // Navigation Tabs
+      function switchTab(tabId) {
+        state.tab = tabId;
+        ['studio', 'proof', 'ecom', 'pricing', 'links'].forEach(function (id) {
+          var el = document.getElementById('view-' + id);
+          if (el) el.classList.toggle('hidden', id !== tabId);
+        });
+        document.querySelectorAll('.nav-tab').forEach(function (btn) {
+          var active = btn.getAttribute('data-tab') === tabId;
+          btn.className = btn.className.replace(/bg-emerald-500|text-slate-950|text-slate-300/g, '').trim();
+          if (active) {
+            btn.classList.add('bg-emerald-500', 'text-slate-950');
+          } else {
+            btn.classList.add('text-slate-300');
+          }
+        });
+      }
+
+      document.querySelectorAll('.nav-tab, .footer-nav').forEach(function (b) {
+        b.addEventListener('click', function () { switchTab(this.getAttribute('data-tab')); });
+      });
+      document.getElementById('goPacksBtn').addEventListener('click', function () { switchTab('pricing'); });
+
+      // Language Switch
+      document.getElementById('langBtn').addEventListener('click', function () {
+        state.lang = state.lang === 'tr' ? 'en' : 'tr';
+        document.getElementById('heroTitle').innerHTML = state.lang === 'en'
+          ? 'Zero Dialogue Cutoffs & <span class="bg-gradient-to-r from-emerald-400 to-sky-400 bg-clip-text text-transparent">86% Credit Savings</span> Studio'
+          : 'Sesi Kesilmeyen, <span class="bg-gradient-to-r from-emerald-400 to-sky-400 bg-clip-text text-transparent">%86 Kredi Tasarruflu</span> Sinematik ShotSpec Stüdyosu';
+        document.getElementById('heroDesc').innerHTML = state.lang === 'en'
+          ? 'Cramming 30+ words into an 8-second clip cuts speech mid-sentence and burns credits. Split scripts at <b>2.5 words/sec</b> into 4s, 6s &amp; 8s slots (free 1080p upscale under 10s) with instant JSON and .SRT export.'
+          : 'Ham istemlerde 8 saniyelik klibe 30+ kelime sığdırmaya çalışmak diyaloğu yarıda keser ve kredileri yakar. Metninizi <b>2.5 kelime/sn</b> hızında 4sn, 6sn ve 8sn (&lt;10sn ücretsiz 1080p upscale) bloklara ayırın; hem JSON hem SRT altyazıyı anında indirin.';
+        updateSceneButtons();
+      });
+
+      // Web Audio Synth Pulse (starts only on user click)
+      var audioCtx = null;
+      var audioTimer = null;
+      function toggleAudio() {
+        state.audioOn = !state.audioOn;
+        var btn = document.getElementById('audioBtn');
+        btn.textContent = state.audioOn ? 'Ses: AÇIK' : 'Ses: KAPALI';
+        if (state.audioOn) {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+          clearInterval(audioTimer);
+          audioTimer = setInterval(function () {
+            if (!state.audioOn || !state.playing || !audioCtx) return;
+            var now = audioCtx.currentTime;
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            var notes = [220, 277.18, 329.63, 440];
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(notes[state.sceneIdx % notes.length], now);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.035, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.65);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now);
+            osc.stop(now + 0.68);
+          }, 750);
+        } else {
+          clearInterval(audioTimer);
+        }
+      }
+      document.getElementById('audioBtn').addEventListener('click', toggleAudio);
+
+      // 60fps Studio Canvas Player
+      var canvas = document.getElementById('studioCanvas');
+      var ctx = canvas.getContext('2d');
+      var startTs = performance.now();
+      var pausedElapsed = 0;
+
+      function updateSceneButtons() {
+        var sc = SCENES[state.sceneIdx];
+        document.getElementById('sceneLabel').textContent = state.lang === 'en' ? sc.labelEn : sc.labelTr;
+        document.querySelectorAll('.scene-btn').forEach(function (b) {
+          var idx = parseInt(b.getAttribute('data-scene'), 10);
+          if (idx === state.sceneIdx) {
+            b.className = 'scene-btn p-2 rounded-xl text-left border border-emerald-500/60 bg-emerald-500/10 transition';
+          } else {
+            b.className = 'scene-btn p-2 rounded-xl text-left border border-slate-800 bg-slate-900/70 hover:border-slate-700 transition';
+          }
+        });
+      }
+
+      document.querySelectorAll('.scene-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.sceneIdx = parseInt(this.getAttribute('data-scene'), 10);
+          startTs = performance.now();
+          updateSceneButtons();
+        });
+      });
+
+      document.getElementById('toggleCropBtn').addEventListener('click', function () {
+        state.showCrop916 = !state.showCrop916;
+        this.textContent = state.showCrop916 ? '9:16 Vizör: AÇIK' : '9:16 Vizör: KAPALI';
+      });
+
+      document.getElementById('playPauseBtn').addEventListener('click', function () {
+        state.playing = !state.playing;
+        this.textContent = state.playing ? 'Duraklat' : 'Oynat';
+        if (state.playing) startTs = performance.now() - pausedElapsed;
+      });
+
+      function renderCanvas(now) {
+        var W = canvas.width, H = canvas.height;
+        var elapsed = state.playing ? (now - startTs) : pausedElapsed;
+        if (state.playing) pausedElapsed = elapsed;
+        var segDur = 5500;
+        if (state.playing && elapsed >= segDur) {
+          state.sceneIdx = (state.sceneIdx + 1) % SCENES.length;
+          startTs = now;
+          elapsed = 0;
+          updateSceneButtons();
+        }
+        var p = Math.min(1, Math.max(0, elapsed / segDur));
+        var smooth = 0.5 - 0.5 * Math.cos(Math.PI * p);
+        var sc = SCENES[state.sceneIdx];
+        var img = document.getElementById(sc.imgId);
+
+        ctx.fillStyle = '#050811';
+        ctx.fillRect(0, 0, W, H);
+
+        if (img && img.complete && img.naturalWidth > 0) {
+          var zoom = sc.z0 + (sc.z1 - sc.z0) * smooth;
+          var baseScale = Math.max(W / img.naturalWidth, H / img.naturalHeight) * 1.1 * zoom;
+          var dw = img.naturalWidth * baseScale;
+          var dh = img.naturalHeight * baseScale;
+          var dx = (W - dw) * 0.5 - sc.px * dw * (smooth - 0.5);
+          var dy = (H - dh) * 0.5 - sc.py * dh * (smooth - 0.5);
+          ctx.drawImage(img, dx, dy, dw, dh);
+        }
+
+        // Cinema vignette
+        var grad = ctx.createLinearGradient(0, 0, 0, H);
+        grad.addColorStop(0, 'rgba(4,8,18,0.55)');
+        grad.addColorStop(0.4, 'rgba(4,8,18,0.05)');
+        grad.addColorStop(1, 'rgba(4,8,18,0.88)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 9:16 Safe Crop Viewfinder
+        if (state.showCrop916) {
+          var vw = 236, vh = 420;
+          var vx = (W - vw) / 2, vy = 26;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([8, 5]);
+          ctx.lineDashOffset = -(now * 0.03);
+          ctx.strokeRect(vx, vy, vw, vh);
+          ctx.fillStyle = 'rgba(8, 13, 24, 0.82)';
+          ctx.fillRect(vx + 8, vy + 8, 126, 20);
+          ctx.fillStyle = '#fcd34d';
+          ctx.font = 'bold 10px Inter, sans-serif';
+          ctx.fillText('9:16 REELS SAFE ZONE', vx + 14, vy + 21);
+          ctx.restore();
+        }
+
+        // Top Timecode Pill
+        ctx.fillStyle = 'rgba(7, 12, 24, 0.82)';
+        ctx.fillRect(18, 16, 215, 26);
+        ctx.fillStyle = '#34d399';
+        ctx.beginPath();
+        ctx.arc(31, 29, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 11px JetBrains Mono, monospace';
+        var sec = Math.floor((elapsed / 1000));
+        var fr = Math.floor(((elapsed % 1000) / 1000) * 30);
+        ctx.fillText('TC 00:0' + sec + ':' + (fr < 10 ? '0' + fr : fr) + ' • ' + sc.slot, 42, 33);
+
+        // Bottom Karaoke Bar + Live Waveform
+        ctx.fillStyle = 'rgba(6, 10, 20, 0.84)';
+        ctx.fillRect(18, H - 86, W - 36, 68);
+        ctx.strokeStyle = 'rgba(56, 189, 248, 0.3)';
+        ctx.strokeRect(18, H - 86, W - 36, 68);
+
+        var activeWord = Math.floor(p * sc.words.length);
+        var wx = 32, wy = H - 52;
+        ctx.font = '600 14px Inter, sans-serif';
+        for (var i = 0; i < sc.words.length; i++) {
+          var w = sc.words[i];
+          var mw = ctx.measureText(w).width;
+          if (i === activeWord) {
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.28)';
+            ctx.fillRect(wx - 4, wy - 14, mw + 8, 20);
+            ctx.fillStyle = '#6ee7b7';
+          } else if (i < activeWord) {
+            ctx.fillStyle = '#f8fafc';
+          } else {
+            ctx.fillStyle = '#64748b';
+          }
+          ctx.fillText(w, wx, wy);
+          wx += mw + 7;
+        }
+
+        // Waveform bars
+        for (var b = 0; b < 20; b++) {
+          var bh = state.playing ? (6 + 22 * Math.abs(Math.sin(now * 0.006 + b * 0.5))) : 6;
+          ctx.fillStyle = '#38bdf8';
+          ctx.fillRect(W - 195 + b * 8, H - 54 - bh / 2, 4, bh);
+        }
+
+        // Progress strip
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(32, H - 30, W - 64, 4);
+        ctx.fillStyle = '#10b981';
+        ctx.fillRect(32, H - 30, (W - 64) * p, 4);
+
+        requestAnimationFrame(renderCanvas);
+      }
+      requestAnimationFrame(renderCanvas);
+
+      // Splitter Logic (JSON + SRT)
+      var lastJsonStr = '';
+      var lastSrtStr = '';
+
+      function fmtSrtTime(sec) {
+        var h = Math.floor(sec / 3600);
+        var m = Math.floor((sec % 3600) / 60);
+        var s = Math.floor(sec % 60);
+        var ms = Math.round((sec - Math.floor(sec)) * 1000);
+        var pad = function (n, l) { return String(n).padStart(l || 2, '0'); };
+        return pad(h) + ':' + pad(m) + ':' + pad(s) + ',' + pad(ms, 3);
+      }
+
+      function runSplitter() {
+        var raw = (document.getElementById('scriptInput').value || '').replace(/\s+/g, ' ').trim();
+        var mode = document.getElementById('slotMode').value;
+        var res = document.getElementById('previewRes').value;
+        var aspect = document.getElementById('aspectSel').value;
+        var wps = 2.5;
+        var maxWords = mode === '4' ? 10 : mode === '6' ? 15 : mode === '8' ? 20 : mode === '15' ? 37 : 20;
+
+        var sentences = raw ? raw.split(/(?<=[.!?])\s+/) : [];
+        var chunks = [], cur = [];
+        for (var i = 0; i < sentences.length; i++) {
+          var sw = sentences[i].trim().split(' ').filter(Boolean);
+          if (sw.length > maxWords) {
+            if (cur.length) { chunks.push(cur); cur = []; }
+            for (var j = 0; j < sw.length; j += maxWords) chunks.push(sw.slice(j, j + maxWords));
+          } else if (cur.length + sw.length <= maxWords) {
+            cur = cur.concat(sw);
+          } else {
+            if (cur.length) chunks.push(cur);
+            cur = sw;
+          }
+        }
+        if (cur.length) chunks.push(cur);
+
+        var tCursor = 0;
+        var shots = chunks.map(function (w, idx) {
+          var dur = +(w.length / wps).toFixed(1);
+          var slot = mode !== 'auto' ? parseInt(mode, 10) : (dur <= 4 ? 4 : dur <= 6 ? 6 : dur <= 8 ? 8 : 15);
+          var startS = tCursor;
+          var endS = +(tCursor + Math.max(dur, 1.2)).toFixed(1);
+          tCursor = +(tCursor + slot).toFixed(1);
+          return {
+            clip_index: idx + 1,
+            slot_seconds: slot,
+            spoken_seconds: dur,
+            word_count: w.length,
+            aspect_ratio: aspect,
+            preview_model: 'gemini_omni_flash_1_2_' + res,
+            final_model: 'veo_3_1_lite',
+            final_credits: 5,
+            free_1080p_upscale: slot < 10,
+            srt_start: fmtSrtTime(startS),
+            srt_end: fmtSrtTime(endS),
+            dialogue: w.join(' ')
+          };
+        });
+
+        var allWords = raw ? raw.split(' ').filter(Boolean).length : 0;
+        var veoCredits = shots.length * 5;
+        var freeCount = shots.filter(function (s) { return s.free_1080p_upscale; }).length;
+
+        document.getElementById('kpiWords').textContent = allWords + ' klm • ' + (allWords / wps).toFixed(1) + 'sn';
+        document.getElementById('kpiClips').textContent = shots.length + ' klip • ' + veoCredits + ' kr';
+        document.getElementById('kpiUpscale').textContent = shots.length ? (freeCount === shots.length ? '%100 Ücretsiz' : freeCount + '/' + shots.length + ' Ücretsiz') : '-';
+        document.getElementById('kpiPpe').textContent = (shots.length * 0.05).toFixed(2) + ' USD';
+
+        var listEl = document.getElementById('clipsList');
+        listEl.innerHTML = '';
+        shots.forEach(function (s) {
+          var row = document.createElement('div');
+          row.className = 'bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-xs space-y-1';
+          row.innerHTML = '<div class="flex items-center justify-between font-bold">'
+            + '<span class="text-white">Klip #' + s.clip_index + ' (' + s.slot_seconds + 'sn Slot • ' + s.word_count + ' klm / ' + s.spoken_seconds + 'sn)</span>'
+            + '<span class="px-2 py-0.5 rounded-full text-[10px] ' + (s.free_1080p_upscale ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300') + '">'
+            + (s.free_1080p_upscale ? '5 kr • 1080p FREE' : '5 kr • 15sn Slot') + '</span></div>'
+            + '<p class="text-slate-300">' + s.dialogue + '</p>';
+          listEl.appendChild(row);
+        });
+
+        lastJsonStr = JSON.stringify({
+          schema_version: '2026-12-05.v2',
+          words_per_sec: wps,
+          aspect_mode: aspect,
+          total_veo_3_1_lite_credits: veoCredits,
+          apify_ppe_validation_usd: +(shots.length * 0.05).toFixed(2),
+          shots: shots
+        }, null, 2);
+
+        lastSrtStr = shots.map(function (s) {
+          return s.clip_index + '\n' + s.srt_start + ' --> ' + s.srt_end + '\n' + s.dialogue + '\n';
+        }).join('\n');
+
+        document.getElementById('codeOutput').textContent = state.outFormat === 'json' ? lastJsonStr : lastSrtStr;
+      }
+
+      document.querySelectorAll('.preset-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.getElementById('scriptInput').value = PRESETS[this.getAttribute('data-preset')] || '';
+          runSplitter();
+        });
+      });
+      ['scriptInput', 'slotMode', 'previewRes', 'aspectSel'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', runSplitter);
+        document.getElementById(id).addEventListener('change', runSplitter);
+      });
+
+      document.querySelectorAll('.out-tab').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.outFormat = this.getAttribute('data-out');
+          document.querySelectorAll('.out-tab').forEach(function (x) {
+            var act = x.getAttribute('data-out') === state.outFormat;
+            x.className = 'out-tab px-3 py-1 rounded-lg text-xs font-semibold ' + (act ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:text-white');
+          });
+          document.getElementById('codeOutput').textContent = state.outFormat === 'json' ? lastJsonStr : lastSrtStr;
+        });
+      });
+
+      document.getElementById('copyOutBtn').addEventListener('click', function () {
+        copyText(state.outFormat === 'json' ? lastJsonStr : lastSrtStr);
+      });
+
+      document.getElementById('downloadOutBtn').addEventListener('click', function () {
+        var content = state.outFormat === 'json' ? lastJsonStr : lastSrtStr;
+        var ext = state.outFormat === 'json' ? 'shotspec.json' : 'captions.srt';
+        var blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'flow_studio_' + ext;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // E-Commerce Grid
+      function renderEcom() {
+        var grid = document.getElementById('ecomGrid');
+        grid.innerHTML = '';
+        ECOM_ITEMS.filter(function (it) {
+          return state.mpFilter === 'all' || it.mp.indexOf(state.mpFilter) !== -1;
+        }).forEach(function (it) {
+          var srcEl = document.getElementById(it.imgId);
+          var imgSrc = srcEl ? srcEl.src : '';
+          var card = document.createElement('div');
+          card.className = 'glass rounded-2xl overflow-hidden flex flex-col justify-between';
+          card.innerHTML = '<div>'
+            + '<div class="h-48 bg-slate-950 overflow-hidden relative">'
+            + '<img src="' + imgSrc + '" alt="' + it.title + '" class="w-full h-full object-cover" />'
+            + '<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-950/85 text-emerald-300 border border-emerald-500/30">' + it.badge + '</span>'
+            + '</div>'
+            + '<div class="p-5 space-y-2">'
+            + '<h3 class="font-bold text-white text-base">' + it.title + '</h3>'
+            + '<div class="text-xs font-semibold text-sky-400">' + it.spec + '</div>'
+            + '<pre class="mono text-[11px] bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-slate-300 whitespace-pre-wrap">' + it.prompt + '</pre>'
+            + '</div></div>'
+            + '<div class="px-5 pb-5"><button type="button" data-copy-prompt="' + it.prompt.replace(/"/g, '&quot;') + '" class="copy-prompt-btn w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white border border-slate-700 transition">ShotSpec İstemi Kopyala</button></div>';
+          grid.appendChild(card);
+        });
+        grid.querySelectorAll('.copy-prompt-btn').forEach(function (b) {
+          b.addEventListener('click', function () { copyText(this.getAttribute('data-copy-prompt')); });
+        });
+      }
+
+      document.querySelectorAll('.mp-filter').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.mpFilter = this.getAttribute('data-mp');
+          document.querySelectorAll('.mp-filter').forEach(function (x) {
+            var act = x.getAttribute('data-mp') === state.mpFilter;
+            x.className = 'mp-filter px-3 py-1.5 rounded-lg text-xs font-semibold ' + (act ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300');
+          });
+          renderEcom();
+        });
+      });
+
+      // Calculator
+      function runCalc() {
+        var n = parseInt(document.getElementById('calcClips').value, 10) || 60;
+        var dr = parseInt(document.getElementById('calcDrafts').value, 10) || 3;
+        var dur = parseInt(document.getElementById('calcDur').value, 10) || 8;
+        document.getElementById('calcClipsVal').textContent = n + ' Klip';
+        document.getElementById('calcDraftsVal').textContent = dr + ' Deneme';
+
+        var oldPerScene = Math.round((100 / 3) * dr);
+        var newPerScene = 5 + (dr * 3) + (dur < 10 ? 0 : 4);
+        var oldTotal = n * oldPerScene;
+        var newTotal = n * newPerScene;
+        var saved = Math.max(0, oldTotal - newTotal);
+        var pct = Math.round((saved / Math.max(1, oldTotal)) * 100);
+
+        document.getElementById('outOldCr').textContent = oldTotal.toLocaleString() + ' kr';
+        document.getElementById('outNewCr').textContent = newTotal.toLocaleString() + ' kr';
+        document.getElementById('outSavedCr').textContent = saved.toLocaleString() + ' kr (%' + pct + ')';
+        document.getElementById('outExtraClips').textContent = '+' + Math.floor(saved / Math.max(1, newPerScene)) + ' Klip';
+      }
+      ['calcClips', 'calcDrafts', 'calcDur'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', runCalc);
+        document.getElementById(id).addEventListener('change', runCalc);
+      });
+
+      // Verified Links Hub
+      function renderLinks() {
+        var box = document.getElementById('linksContainer');
+        box.innerHTML = '';
+        LIVE_LINKS.forEach(function (lk) {
+          var d = document.createElement('div');
+          d.className = 'bg-slate-950/90 border border-slate-800 rounded-xl p-4 flex flex-col justify-between gap-3';
+          d.innerHTML = '<div>'
+            + '<div class="flex items-center justify-between gap-2">'
+            + '<span class="font-bold text-sm text-white">' + lk.title + '</span>'
+            + '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">' + lk.tag + '</span>'
+            + '</div>'
+            + '<div class="mono text-[11px] text-slate-400 break-all mt-1.5">' + lk.url + '</div>'
+            + '</div>'
+            + '<div class="flex gap-2">'
+            + '<button type="button" data-url="' + lk.url + '" class="copy-url-btn flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 border border-slate-700 transition">URL Kopyala</button>'
+            + '<a href="' + lk.url + '" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-xs font-semibold text-emerald-300 border border-emerald-500/30 text-center transition">Yeni Sekmede Aç</a>'
+            + '</div>';
+          box.appendChild(d);
+        });
+        box.querySelectorAll('.copy-url-btn').forEach(function (b) {
+          b.addEventListener('click', function () { copyText(this.getAttribute('data-url')); });
+        });
+      }
+
+      runSplitter();
+      renderEcom();
+      runCalc();
+      renderLinks();
+      if (window.lucide) window.lucide.createIcons();
+    })();
+  </script>
 </body>
 </html>
