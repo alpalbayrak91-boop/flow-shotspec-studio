@@ -1,0 +1,125 @@
+{
+  "schemaId": "shotspec-dec5-2026-v2",
+  "schemaUri": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flow ShotSpec Studio Unified Package Schema v2",
+  "description": "Offline deterministic JSON Schema for post-Dec 5, 2026 Google Flow pre-production shot packages with 2.5 words/sec narration pacing, Save-frame continuity, Order-2 Vendi visual diversity, and zero-bot OPSEC enforcement.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "packageId",
+    "title",
+    "currency",
+    "estimatedApiCostUsd",
+    "wordsPerSecond",
+    "maxShotDurationSec",
+    "autoSplitLongDialogue",
+    "productionDate",
+    "maxPaidItems",
+    "executionPolicy",
+    "creditBudget",
+    "vendiDiversityAudit",
+    "shots"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "shotspec-dec5-2026-v2"
+    },
+    "packageId": {
+      "type": "string",
+      "minLength": 3
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5
+    },
+    "currency": {
+      "type": "string",
+      "const": "USD"
+    },
+    "estimatedApiCostUsd": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "wordsPerSecond": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 4.0,
+      "default": 2.5
+    },
+    "maxShotDurationSec": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 60,
+      "default": 8
+    },
+    "autoSplitLongDialogue": {
+      "type": "boolean",
+      "default": true
+    },
+    "productionDate": {
+      "type": "string",
+      "description": "ISO-8601 date YYYY-MM-DD on or after 2026-12-05"
+    },
+    "maxPaidItems": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 100
+    },
+    "executionPolicy": {
+      "type": "object",
+      "required": [
+        "zeroBotCdp",
+        "browserAutomationAllowed",
+        "officialUiOrApiOnly",
+        "primaryCreativeAccountProtected",
+        "primaryCreativeAccountAlias",
+        "minCreativeReserveRatio"
+      ]
+    },
+    "creditBudget": {
+      "type": "object",
+      "required": [
+        "dailyCreditCap",
+        "allocatedCredits",
+        "reserveBufferCredits",
+        "reserveBufferRatio",
+        "paidOverageUsd"
+      ]
+    },
+    "vendiDiversityAudit": {
+      "type": "object",
+      "required": [
+        "kernel",
+        "gamma",
+        "shotCount",
+        "order2VendiScore",
+        "minRequiredOrder2VendiScore",
+        "cloneCollapseDetected"
+      ]
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id",
+          "language",
+          "model",
+          "model_credits",
+          "number_of_outputs",
+          "duration_sec",
+          "aspect_ratio",
+          "fps",
+          "dialogue",
+          "visual_prompt",
+          "camera_grammar",
+          "visual_feature_vector_8d",
+          "flow_pipeline",
+          "continuity_chain"
+        ]
+      }
+    }
+  }
+}
