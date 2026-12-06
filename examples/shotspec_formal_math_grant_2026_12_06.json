@@ -1,0 +1,697 @@
+{
+  "schemaVersion": "shotspec-dec5-2026-v2",
+  "packageId": "ATIL-YARATICI-12060350",
+  "title": "ONERI [Gemini] — Flow ShotSpec Studio v2.2 Formal Verification & Open-Science Grant Trailer (12 Shots, 76s)",
+  "maintainer": "228809519+alpalbayrak91-boop@users.noreply.github.com",
+  "license": "MIT",
+  "currency": "USD",
+  "estimatedApiCostUsd": 0.0,
+  "wordsPerSecond": 2.5,
+  "maxShotDurationSec": 8,
+  "autoSplitLongDialogue": true,
+  "productionDate": "2026-12-06",
+  "maxPaidItems": 100,
+  "executionPolicy": {
+    "zeroBotCdp": true,
+    "browserAutomationAllowed": false,
+    "officialUiOrApiOnly": true,
+    "primaryCreativeAccountProtected": true,
+    "primaryCreativeAccountAlias": "PRIMARY_CREATIVE_ACCOUNT",
+    "minCreativeReserveRatio": 0.1
+  },
+  "creditBudget": {
+    "dailyCreditCap": 180,
+    "allocatedCredits": 60,
+    "reserveBufferCredits": 120,
+    "reserveBufferRatio": 0.6667,
+    "paidOverageUsd": 0.0
+  },
+  "vendiDiversityAudit": {
+    "kernel": "rbf_8d",
+    "gamma": 1.0,
+    "shotCount": 12,
+    "order2VendiScore": 9.757,
+    "minRequiredOrder2VendiScore": 7.5,
+    "cloneCollapseDetected": false,
+    "reference": "https://arxiv.org/abs/2310.12952"
+  },
+  "continuityPathAudit": {
+    "solver": "exact_held_karp_dp",
+    "greedyCumulativeSqL2": 32.478016,
+    "optimalCumulativeSqL2": 16.481571,
+    "sqL2ReductionPct": 49.25,
+    "greedyMaxStepL2": 2.120333,
+    "optimalMaxStepL2": 1.411446,
+    "vendiPermutationDrift": 0.0
+  },
+  "shots": [
+    {
+      "shot_id": "FMG_V2_S01",
+      "language": "tr",
+      "model": "Veo 3.1 Lite",
+      "duration_sec": 6.0,
+      "aspect_ratio": "16:9",
+      "fps": 30,
+      "dialogue": "Açık kaynaklı biçimsel doğrulama hattı her matematiksel teoremi sıfır güven çekirdeğinde adım adım kesin denetler.",
+      "visual_prompt": "Seamless probe-lens axial glide through sequential brass aperture rings onto an illuminated crystal lattice under warm tungsten rim light, person-free, no logos",
+      "camera_grammar": {
+        "framing": "axial_macro_probe",
+        "movement": "gimbal_forward_glide",
+        "focal_length_mm": 24,
+        "lighting_kelvin": 3000
+      },
+      "visual_feature_vector_8d": [
+        0.88,
+        0.92,
+        0.1,
+        0.05,
+        0.05,
+        0.2,
+        0.0826,
+        0.12
+      ],
+      "number_of_outputs": 1,
+      "model_credits": 5,
+      "flow_pipeline": {
+        "rehearsal": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "360p"
+        },
+        "final": {
+          "model": "Veo 3.1 Lite",
+          "resolution": "720p",
+          "number_of_outputs": 1,
+          "veo_lite_option": {
+            "model": "Veo 3.1 Lite",
+            "credits": 5
+          }
+        },
+        "upscale_1080p": {
+          "eligible": true,
+          "target_resolution": "1080p",
+          "extra_credits": 0
+        }
+      },
+      "continuity_chain": {
+        "mode": "Save frame -> First frame",
+        "first_frame_source": "initial_seed_or_prompt",
+        "save_last_frame": true,
+        "handoff": "Save frame -> First frame"
+      }
+    },
+    {
+      "shot_id": "FMG_V2_S02",
+      "language": "en",
+      "model": "Gemini Omni Flash 1.2",
+      "duration_sec": 6.0,
+      "aspect_ratio": "16:9",
+      "fps": 30,
+      "dialogue": "Independent kernel replay rejects unverified axioms unfinished placeholders and silent type shortcuts before public release.",
+      "visual_prompt": "Telephoto close-up rack focus across precision bronze vernier scales and glowing emerald verification bars inside a silent studio booth, person-free",
+      "camera_grammar": {
+        "framing": "telephoto_rack_close",
+        "movement": "subtle_focus_pull",
+        "focal_length_mm": 135,
+        "lighting_kelvin": 3300
+      },
+      "visual_feature_vector_8d": [
+        0.92,
+        0.08,
+        0.15,
+        0.1,
+        0.125,
+        0.05,
+        1.0,
+        0.18
+      ],
+      "number_of_outputs": 1,
+      "model_credits": 5,
+      "flow_pipeline": {
+        "rehearsal": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "360p"
+        },
+        "final": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "720p",
+          "number_of_outputs": 1,
+          "veo_lite_option": {
+            "model": "Veo 3.1 Lite",
+            "credits": 5
+          }
+        },
+        "upscale_1080p": {
+          "eligible": true,
+          "target_resolution": "1080p",
+          "extra_credits": 0
+        }
+      },
+      "continuity_chain": {
+        "mode": "Save frame -> First frame",
+        "first_frame_source": "prev_shot:FMG_V2_S01:saved_last_frame",
+        "save_last_frame": true,
+        "handoff": "Save frame -> First frame"
+      }
+    },
+    {
+      "shot_id": "FMG_V2_S03",
+      "language": "tr",
+      "model": "Veo 3.1 Lite",
+      "duration_sec": 4.0,
+      "aspect_ratio": "16:9",
+      "fps": 30,
+      "dialogue": "Sonlu kombinatorik tanıklar çizge kuramındaki açık varsayımları kesin biçimde sınar.",
+      "visual_prompt": "Overhead macro shot of anodized drafting glass blocks aligning into a fourteen-vertex sapphire graph adjacency matrix, person-free, no logos",
+      "camera_grammar": {
+        "framing": "overhead_macro",
+        "movement": "locked_precision_slide",
+        "focal_length_mm": 90,
+        "lighting_kelvin": 5600
+      },
+      "visual_feature_vector_8d": [
+        0.95,
+        0.12,
+        0.05,
+        0.95,
+        0.7,
+        0.9,
+        0.6281,
+        0.15
+      ],
+      "number_of_outputs": 1,
+      "model_credits": 5,
+      "flow_pipeline": {
+        "rehearsal": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "360p"
+        },
+        "final": {
+          "model": "Veo 3.1 Lite",
+          "resolution": "720p",
+          "number_of_outputs": 1,
+          "veo_lite_option": {
+            "model": "Veo 3.1 Lite",
+            "credits": 5
+          }
+        },
+        "upscale_1080p": {
+          "eligible": true,
+          "target_resolution": "1080p",
+          "extra_credits": 0
+        }
+      },
+      "continuity_chain": {
+        "mode": "Save frame -> First frame",
+        "first_frame_source": "prev_shot:FMG_V2_S02:saved_last_frame",
+        "save_last_frame": true,
+        "handoff": "Save frame -> First frame"
+      }
+    },
+    {
+      "shot_id": "FMG_V2_S04",
+      "language": "en",
+      "model": "Gemini Omni Flash 1.2",
+      "duration_sec": 8.0,
+      "aspect_ratio": "1:1",
+      "fps": 30,
+      "dialogue": "Dual blind referee execution reproduces every candidate integer sequence from scratch before registering verified entries into public open scientific archives.",
+      "visual_prompt": "Square-frame top-lit reveal of a sealed matte-black archival proof canister resting on travertine stone under balanced studio softboxes, no people",
+      "camera_grammar": {
+        "framing": "square_zenith_plinth",
+        "movement": "micro_settle_hold",
+        "focal_length_mm": 65,
+        "lighting_kelvin": 5200
+      },
+      "visual_feature_vector_8d": [
+        0.65,
+        0.05,
+        0.82,
+        0.75,
+        0.6,
+        0.18,
+        0.4215,
+        0.58
+      ],
+      "number_of_outputs": 1,
+      "model_credits": 5,
+      "flow_pipeline": {
+        "rehearsal": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "360p"
+        },
+        "final": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "720p",
+          "number_of_outputs": 1,
+          "veo_lite_option": {
+            "model": "Veo 3.1 Lite",
+            "credits": 5
+          }
+        },
+        "upscale_1080p": {
+          "eligible": true,
+          "target_resolution": "1080p",
+          "extra_credits": 0
+        }
+      },
+      "continuity_chain": {
+        "mode": "Save frame -> First frame",
+        "first_frame_source": "prev_shot:FMG_V2_S03:saved_last_frame",
+        "save_last_frame": true,
+        "handoff": "Save frame -> First frame"
+      }
+    },
+    {
+      "shot_id": "FMG_V2_S05",
+      "language": "tr",
+      "model": "Veo 3.1 Lite",
+      "duration_sec": 6.0,
+      "aspect_ratio": "16:9",
+      "fps": 30,
+      "dialogue": "İkinci mertebe Vendi çeşitlilik ölçütü sekiz boyutlu kamera uzayında görsel tekrarı matematiksel kesinlikle tam önler.",
+      "visual_prompt": "Compressed telephoto parallax arc past layered sapphire glass plates etched with combinatorial incidence lines under cool daylight, no logos",
+      "camera_grammar": {
+        "framing": "telephoto_compression_wide",
+        "movement": "slow_parallax_arc",
+        "focal_length_mm": 120,
+        "lighting_kelvin": 6700
+      },
+      "visual_feature_vector_8d": [
+        0.25,
+        0.5,
+        0.88,
+        0.08,
+        0.975,
+        0.12,
+        0.876,
+        0.15
+      ],
+      "number_of_outputs": 1,
+      "model_credits": 5,
+      "flow_pipeline": {
+        "rehearsal": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "360p"
+        },
+        "final": {
+          "model": "Veo 3.1 Lite",
+          "resolution": "720p",
+          "number_of_outputs": 1,
+          "veo_lite_option": {
+            "model": "Veo 3.1 Lite",
+            "credits": 5
+          }
+        },
+        "upscale_1080p": {
+          "eligible": true,
+          "target_resolution": "1080p",
+          "extra_credits": 0
+        }
+      },
+      "continuity_chain": {
+        "mode": "Save frame -> First frame",
+        "first_frame_source": "prev_shot:FMG_V2_S04:saved_last_frame",
+        "save_last_frame": true,
+        "handoff": "Save frame -> First frame"
+      }
+    },
+    {
+      "shot_id": "FMG_V2_S06",
+      "language": "en",
+      "model": "Gemini Omni Flash 1.2",
+      "duration_sec": 8.0,
+      "aspect_ratio": "16:9",
+      "fps": 30,
+      "dialogue": "Exact permutation invariance decouples set selection from shot ordering so dynamic programming cuts adjacent frame transition jump energy in half.",
+      "visual_prompt": "Wide lateral dolly through a dark optical calibration bay where wireframe camera frustums align with volumetric quartz prisms, person-free",
+      "camera_grammar": {
+        "framing": "wide_architectural",
+        "movement": "lateral_dolly",
+        "focal_length_mm": 18,
+        "lighting_kelvin": 4100
+      },
+      "visual_feature_vector_8d": [
+        0.05,
+        0.85,
+        0.95,
+        0.1,
+        0.325,
+        0.95,
+        0.0331,
+        0.1
+      ],
+      "number_of_outputs": 1,
+      "model_credits": 5,
+      "flow_pipeline": {
+        "rehearsal": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "360p"
+        },
+        "final": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "720p",
+          "number_of_outputs": 1,
+          "veo_lite_option": {
+            "model": "Veo 3.1 Lite",
+            "credits": 5
+          }
+        },
+        "upscale_1080p": {
+          "eligible": true,
+          "target_resolution": "1080p",
+          "extra_credits": 0
+        }
+      },
+      "continuity_chain": {
+        "mode": "Save frame -> First frame",
+        "first_frame_source": "prev_shot:FMG_V2_S05:saved_last_frame",
+        "save_last_frame": true,
+        "handoff": "Save frame -> First frame"
+      }
+    },
+    {
+      "shot_id": "FMG_V2_S07",
+      "language": "tr",
+      "model": "Veo 3.1 Lite",
+      "duration_sec": 6.0,
+      "aspect_ratio": "1:1",
+      "fps": 30,
+      "dialogue": "Son kareyi ilk kareye bağlayan süreklilik zinciri sahneler arasındaki optik geçişleri pürüzsüz biçimde birbirine kilitler.",
+      "visual_prompt": "Smooth vertical boom descent over illuminated concentric circuit rings etched into a brushed aluminum studio floor, person-free, no brands",
+      "camera_grammar": {
+        "framing": "zenith_blueprint_drop",
+        "movement": "vertical_boom_descent",
+        "focal_length_mm": 20,
+        "lighting_kelvin": 6400
+      },
+      "visual_feature_vector_8d": [
+        0.12,
+        0.88,
+        0.75,
+        0.98,
+        0.9,
+        0.3,
+        0.0496,
+        0.5
+      ],
+      "number_of_outputs": 1,
+      "model_credits": 5,
+      "flow_pipeline": {
+        "rehearsal": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "360p"
+        },
+        "final": {
+          "model": "Veo 3.1 Lite",
+          "resolution": "720p",
+          "number_of_outputs": 1,
+          "veo_lite_option": {
+            "model": "Veo 3.1 Lite",
+            "credits": 5
+          }
+        },
+        "upscale_1080p": {
+          "eligible": true,
+          "target_resolution": "1080p",
+          "extra_credits": 0
+        }
+      },
+      "continuity_chain": {
+        "mode": "Save frame -> First frame",
+        "first_frame_source": "prev_shot:FMG_V2_S06:saved_last_frame",
+        "save_last_frame": true,
+        "handoff": "Save frame -> First frame"
+      }
+    },
+    {
+      "shot_id": "FMG_V2_S08",
+      "language": "en",
+      "model": "Gemini Omni Flash 1.2",
+      "duration_sec": 8.0,
+      "aspect_ratio": "9:16",
+      "fps": 30,
+      "dialogue": "Every clip under ten seconds unlocks zero credit full high definition upscaling while keeping sixty six percent creative reserve untouched.",
+      "visual_prompt": "Vertical crane rise beside a sapphire polyhedral lattice tower sharpening into crisp high-definition interference fringes, person-free, trademark-free",
+      "camera_grammar": {
+        "framing": "vertical_column_wide",
+        "movement": "vertical_crane_rise",
+        "focal_length_mm": 28,
+        "lighting_kelvin": 6600
+      },
+      "visual_feature_vector_8d": [
+        0.22,
+        0.75,
+        0.1,
+        1.0,
+        0.95,
+        0.88,
+        0.1157,
+        0.95
+      ],
+      "number_of_outputs": 1,
+      "model_credits": 5,
+      "flow_pipeline": {
+        "rehearsal": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "360p"
+        },
+        "final": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "720p",
+          "number_of_outputs": 1,
+          "veo_lite_option": {
+            "model": "Veo 3.1 Lite",
+            "credits": 5
+          }
+        },
+        "upscale_1080p": {
+          "eligible": true,
+          "target_resolution": "1080p",
+          "extra_credits": 0
+        }
+      },
+      "continuity_chain": {
+        "mode": "Save frame -> First frame",
+        "first_frame_source": "prev_shot:FMG_V2_S07:saved_last_frame",
+        "save_last_frame": true,
+        "handoff": "Save frame -> First frame"
+      }
+    },
+    {
+      "shot_id": "FMG_V2_S09",
+      "language": "tr",
+      "model": "Veo 3.1 Lite",
+      "duration_sec": 6.0,
+      "aspect_ratio": "9:16",
+      "fps": 30,
+      "dialogue": "Saniyede iki buçuk kelimelik konuşma hızı Türkçe ve İngilizce seslendirmede altyazı senkronunu milisaniye düzeyinde korur.",
+      "visual_prompt": "Ultra-wide vertical static composition of a tall obsidian optical column reflecting soft cyan studio light arcs, person-free, no text",
+      "camera_grammar": {
+        "framing": "ultra_wide_monolith_lock",
+        "movement": "tripod_static_lock",
+        "focal_length_mm": 14,
+        "lighting_kelvin": 4400
+      },
+      "visual_feature_vector_8d": [
+        0.02,
+        0.02,
+        0.05,
+        0.5,
+        0.4,
+        0.1,
+        0.0,
+        0.98
+      ],
+      "number_of_outputs": 1,
+      "model_credits": 5,
+      "flow_pipeline": {
+        "rehearsal": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "360p"
+        },
+        "final": {
+          "model": "Veo 3.1 Lite",
+          "resolution": "720p",
+          "number_of_outputs": 1,
+          "veo_lite_option": {
+            "model": "Veo 3.1 Lite",
+            "credits": 5
+          }
+        },
+        "upscale_1080p": {
+          "eligible": true,
+          "target_resolution": "1080p",
+          "extra_credits": 0
+        }
+      },
+      "continuity_chain": {
+        "mode": "Save frame -> First frame",
+        "first_frame_source": "prev_shot:FMG_V2_S08:saved_last_frame",
+        "save_last_frame": true,
+        "handoff": "Save frame -> First frame"
+      }
+    },
+    {
+      "shot_id": "FMG_V2_S10",
+      "language": "en",
+      "model": "Gemini Omni Flash 1.2",
+      "duration_sec": 6.0,
+      "aspect_ratio": "1:1",
+      "fps": 30,
+      "dialogue": "Offline security scanning blocks private email addresses secret token prefixes and forbidden currency symbols automatically.",
+      "visual_prompt": "Centered symmetrical static shot of a suspended quartz icosahedron refracting eight clean spectral beams onto charcoal acoustic panels, no people",
+      "camera_grammar": {
+        "framing": "symmetrical_tableau",
+        "movement": "tripod_static_lock",
+        "focal_length_mm": 35,
+        "lighting_kelvin": 6200
+      },
+      "visual_feature_vector_8d": [
+        0.15,
+        0.0,
+        0.0,
+        0.15,
+        0.85,
+        1.0,
+        0.1736,
+        0.55
+      ],
+      "number_of_outputs": 1,
+      "model_credits": 5,
+      "flow_pipeline": {
+        "rehearsal": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "360p"
+        },
+        "final": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "720p",
+          "number_of_outputs": 1,
+          "veo_lite_option": {
+            "model": "Veo 3.1 Lite",
+            "credits": 5
+          }
+        },
+        "upscale_1080p": {
+          "eligible": true,
+          "target_resolution": "1080p",
+          "extra_credits": 0
+        }
+      },
+      "continuity_chain": {
+        "mode": "Save frame -> First frame",
+        "first_frame_source": "prev_shot:FMG_V2_S09:saved_last_frame",
+        "save_last_frame": true,
+        "handoff": "Save frame -> First frame"
+      }
+    },
+    {
+      "shot_id": "FMG_V2_S11",
+      "language": "tr",
+      "model": "Veo 3.1 Lite",
+      "duration_sec": 8.0,
+      "aspect_ratio": "9:16",
+      "fps": 30,
+      "dialogue": "Sıfır tarayıcı otomasyonu ilkesiyle çalışan deterministik doğrulama paketi açık bilim hibeleri ve uluslararası yazılım ihracatı için tam doğrulanabilir kanıt üretir.",
+      "visual_prompt": "Dual-plane split-diopter studio frame keeping both a foreground brass vernier caliper and background prism matrix razor-sharp, person-free",
+      "camera_grammar": {
+        "framing": "split_diopter_dual_plane",
+        "movement": "static_cant_hold",
+        "focal_length_mm": 55,
+        "lighting_kelvin": 3500
+      },
+      "visual_feature_vector_8d": [
+        0.72,
+        0.04,
+        0.6,
+        0.05,
+        0.175,
+        0.96,
+        0.3388,
+        0.96
+      ],
+      "number_of_outputs": 1,
+      "model_credits": 5,
+      "flow_pipeline": {
+        "rehearsal": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "360p"
+        },
+        "final": {
+          "model": "Veo 3.1 Lite",
+          "resolution": "720p",
+          "number_of_outputs": 1,
+          "veo_lite_option": {
+            "model": "Veo 3.1 Lite",
+            "credits": 5
+          }
+        },
+        "upscale_1080p": {
+          "eligible": true,
+          "target_resolution": "1080p",
+          "extra_credits": 0
+        }
+      },
+      "continuity_chain": {
+        "mode": "Save frame -> First frame",
+        "first_frame_source": "prev_shot:FMG_V2_S10:saved_last_frame",
+        "save_last_frame": true,
+        "handoff": "Save frame -> First frame"
+      }
+    },
+    {
+      "shot_id": "FMG_V2_S12",
+      "language": "en",
+      "model": "Veo 3.1 Lite",
+      "duration_sec": 4.0,
+      "aspect_ratio": "9:16",
+      "fps": 30,
+      "dialogue": "Reproducible open source preproduction specs ship verified and studio ready.",
+      "visual_prompt": "Extreme macro lateral micrometer track along backlit amber quartz facets resting on wet obsidian slate, person-free, no logos",
+      "camera_grammar": {
+        "framing": "macro_silhouette_rim",
+        "movement": "lateral_micrometer_track",
+        "focal_length_mm": 105,
+        "lighting_kelvin": 2850
+      },
+      "visual_feature_vector_8d": [
+        0.98,
+        0.78,
+        0.9,
+        0.12,
+        0.0125,
+        0.78,
+        0.7521,
+        0.9
+      ],
+      "number_of_outputs": 1,
+      "model_credits": 5,
+      "flow_pipeline": {
+        "rehearsal": {
+          "model": "Gemini Omni Flash 1.2",
+          "resolution": "360p"
+        },
+        "final": {
+          "model": "Veo 3.1 Lite",
+          "resolution": "720p",
+          "number_of_outputs": 1,
+          "veo_lite_option": {
+            "model": "Veo 3.1 Lite",
+            "credits": 5
+          }
+        },
+        "upscale_1080p": {
+          "eligible": true,
+          "target_resolution": "1080p",
+          "extra_credits": 0
+        }
+      },
+      "continuity_chain": {
+        "mode": "Save frame -> First frame",
+        "first_frame_source": "prev_shot:FMG_V2_S11:saved_last_frame",
+        "save_last_frame": false,
+        "handoff": "final_cut_hold"
+      }
+    }
+  ]
+}
