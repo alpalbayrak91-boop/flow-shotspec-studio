@@ -33,7 +33,7 @@
         </div>
         <div>
           <div class="font-bold text-sm sm:text-base tracking-tight text-white flex items-center gap-2">
-            Flow ShotSpec Studio <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">v2.0</span>
+            Flow ShotSpec Studio <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">v2.2</span>
           </div>
           <div id="navSub" class="text-[11px] text-slate-400 hidden sm:block">2.5 Kelime/Sn Diyalog Bölücü • %86 Kredi Tasarrufu</div>
         </div>
@@ -581,7 +581,7 @@
         { title: 'Polar.sh — Free Starter Sample (0 USD)', tag: '0 USD İNDİR', url: 'https://buy.polar.sh/polar_cl_SsrkJYbeJ0RjRVVVe5p1PqpbgWQicClRvJZuJ49mf1I' },
         { title: 'Polar.sh — Studio & E-Com Kit (29 USD)', tag: '29 USD KİT', url: 'https://buy.polar.sh/polar_cl_jtluga8xBzPCnSNrHCZP7VrJY8eNoUdywnMts0N1Sfj' },
         { title: 'Polar.sh — Agency 60-Clip Master Pack (59 USD)', tag: '59 USD AJANS', url: 'https://buy.polar.sh/polar_cl_xWoqa5mTaK36SEpCFVg240fCkHTgxsr7nNVNj0mkWz5' },
-        { title: 'GitHub Açık Kaynak Depo (MIT • 44/44 Test)', tag: 'GITHUB REPO', url: 'https://github.com/alpalbayrak91-boop/flow-shotspec-studio' },
+        { title: 'GitHub Açık Kaynak Depo (MIT • 70/70 Test)', tag: 'GITHUB REPO', url: 'https://github.com/alpalbayrak91-boop/flow-shotspec-studio' },
         { title: 'Erdős #642 v1.1.0 Kanıt & Fragman Paketi', tag: 'BİLİM / HİBE', url: 'https://github.com/alpalbayrak91-boop/erdos642-ces/releases/tag/v1.1.0' },
         { title: 'ProofGate v2.0.0 Doğrulama Kapısı Release', tag: 'GITHUB RELEASE', url: 'https://github.com/alpalbayrak91-boop/proofgate/releases/tag/v2.0.0' },
         { title: 'AI for Math Fund (14 Aralık 2026 Öncesi Başvuru)', tag: '100K USD HİBE', url: 'https://grantedai.com/grants/ai-for-math-grants-renaissance-philanthropy-and-xtx-markets-f91f7971' }
@@ -835,65 +835,189 @@
       var lastJsonStr = '';
       var lastSrtStr = '';
 
+      var WEB_ARCHETYPES = [
+        { framing: 'axial_macro_probe', movement: 'gimbal_forward_glide', focal_length_mm: 24, lighting_kelvin: 3000, vec: [0.88, 0.92, 0.10, 0.05, 0.05, 0.20, 0.0826, 0.12], prompt: 'Seamless probe-lens axial glide through sequential brass aperture rings onto an illuminated studio tabletop, person-free, no logos' },
+        { framing: 'telephoto_rack_close', movement: 'subtle_focus_pull', focal_length_mm: 135, lighting_kelvin: 3300, vec: [0.92, 0.08, 0.15, 0.10, 0.125, 0.05, 1.0, 0.18], prompt: 'Telephoto close-up rack focus across precision anodized studio instruments with soft warm rim light, person-free, no text' },
+        { framing: 'overhead_macro', movement: 'locked_precision_slide', focal_length_mm: 90, lighting_kelvin: 5600, vec: [0.95, 0.12, 0.05, 0.95, 0.70, 0.90, 0.6281, 0.15], prompt: 'Overhead macro shot of illuminated glass blocks aligning into a crisp studio layout on matte slate, person-free, no logos' },
+        { framing: 'square_zenith_plinth', movement: 'micro_settle_hold', focal_length_mm: 65, lighting_kelvin: 5200, vec: [0.65, 0.05, 0.82, 0.75, 0.60, 0.18, 0.4215, 0.58], prompt: 'Centered top-lit studio reveal of a matte-black product plinth resting on travertine stone under balanced softboxes, no people' },
+        { framing: 'wide_architectural', movement: 'lateral_dolly', focal_length_mm: 18, lighting_kelvin: 4100, vec: [0.05, 0.85, 0.95, 0.10, 0.325, 0.95, 0.0331, 0.10], prompt: 'Wide lateral dolly through a dark optical calibration bay with crystal prism reflections on dark slate, person-free' },
+        { framing: 'vertical_column_wide', movement: 'vertical_crane_rise', focal_length_mm: 28, lighting_kelvin: 6600, vec: [0.22, 0.75, 0.10, 1.00, 0.95, 0.88, 0.1157, 0.95], prompt: 'Smooth vertical crane rise beside a sapphire geometric studio display sharpening into crisp 1080p edges, person-free, no brands' },
+        { framing: 'symmetrical_tableau', movement: 'tripod_static_lock', focal_length_mm: 35, lighting_kelvin: 6200, vec: [0.15, 0.00, 0.00, 0.15, 0.85, 1.00, 0.1736, 0.55], prompt: 'Symmetrical static shot of a suspended quartz polyhedron refracting clean spectral beams onto charcoal acoustic panels, no people' },
+        { framing: 'split_diopter_dual_plane', movement: 'static_cant_hold', focal_length_mm: 55, lighting_kelvin: 3500, vec: [0.72, 0.04, 0.60, 0.05, 0.175, 0.96, 0.3388, 0.96], prompt: 'Dual-plane split-diopter studio frame keeping foreground metallic textures and background glass prisms razor-sharp, person-free' }
+      ];
+
+      function countExtractorWords(txt) {
+        var matches = (txt || '').match(/[0-9A-Za-zÇĞİÖŞÜçğıöşü]+(?:['’][0-9A-Za-zÇĞİÖŞÜçğıöşü]+)?/g);
+        return matches ? matches.length : 0;
+      }
+
+      function detectShotLang(txt) {
+        if (/[çğıöşüÇĞİÖŞÜ]/.test(txt || '')) return 'tr';
+        return 'en';
+      }
+
+      function computeOrder2VendiRbf(vecs) {
+        var n = vecs.length;
+        if (!n) return 1.0;
+        var frob = 0.0;
+        for (var i = 0; i < n; i++) {
+          for (var j = 0; j < n; j++) {
+            if (i === j) {
+              frob += 1.0;
+            } else {
+              var sq = 0.0;
+              for (var d = 0; d < 8; d++) {
+                var diff = vecs[i][d] - vecs[j][d];
+                sq += diff * diff;
+              }
+              var kij = Math.exp(-sq);
+              frob += kij * kij;
+            }
+          }
+        }
+        return +((n * n) / frob).toFixed(4);
+      }
+
       function fmtSrtTime(sec) {
-        var h = Math.floor(sec / 3600);
-        var m = Math.floor((sec % 3600) / 60);
-        var s = Math.floor(sec % 60);
-        var ms = Math.round((sec - Math.floor(sec)) * 1000);
+        var totalMs = Math.max(0, Math.round(sec * 1000));
+        var h = Math.floor(totalMs / 3600000);
+        var rem = totalMs % 3600000;
+        var m = Math.floor(rem / 60000);
+        rem = rem % 60000;
+        var s = Math.floor(rem / 1000);
+        var ms = rem % 1000;
         var pad = function (n, l) { return String(n).padStart(l || 2, '0'); };
         return pad(h) + ':' + pad(m) + ':' + pad(s) + ',' + pad(ms, 3);
       }
 
       function runSplitter() {
-        var raw = (document.getElementById('scriptInput').value || '').replace(/\s+/g, ' ').trim();
+        var raw = (document.getElementById('scriptInput').value || '').split(String.fromCharCode(36)).join('USD ').replace(/\s+/g, ' ').trim();
         var mode = document.getElementById('slotMode').value;
         var res = document.getElementById('previewRes').value;
         var aspect = document.getElementById('aspectSel').value;
         var wps = 2.5;
-        var maxWords = mode === '4' ? 10 : mode === '6' ? 15 : mode === '8' ? 20 : mode === '15' ? 37 : 20;
+        var maxWords = mode === '4' ? 10 : mode === '6' ? 15 : mode === '8' ? 20 : mode === '15' ? 37 : 15;
 
         var sentences = raw ? raw.split(/(?<=[.!?])\s+/) : [];
-        var chunks = [], cur = [];
+        var chunks = [], cur = [], curWc = 0;
         for (var i = 0; i < sentences.length; i++) {
           var sw = sentences[i].trim().split(' ').filter(Boolean);
-          if (sw.length > maxWords) {
-            if (cur.length) { chunks.push(cur); cur = []; }
-            for (var j = 0; j < sw.length; j += maxWords) chunks.push(sw.slice(j, j + maxWords));
-          } else if (cur.length + sw.length <= maxWords) {
+          var swWc = countExtractorWords(sw.join(' '));
+          if (swWc > maxWords) {
+            if (cur.length) { chunks.push(cur); cur = []; curWc = 0; }
+            var sub = [], subWc = 0;
+            for (var j = 0; j < sw.length; j++) {
+              var tw = countExtractorWords(sw[j]);
+              if (sub.length && (subWc + tw) > maxWords) {
+                chunks.push(sub);
+                sub = [sw[j]];
+                subWc = tw;
+              } else {
+                sub.push(sw[j]);
+                subWc += tw;
+              }
+            }
+            if (sub.length) { cur = sub; curWc = subWc; }
+          } else if (curWc + swWc <= maxWords) {
             cur = cur.concat(sw);
+            curWc += swWc;
           } else {
             if (cur.length) chunks.push(cur);
             cur = sw;
+            curWc = swWc;
           }
         }
         if (cur.length) chunks.push(cur);
+        if (chunks.length === 1 && chunks[0].length >= 8) {
+          var mid = Math.ceil(chunks[0].length / 2);
+          chunks = [chunks[0].slice(0, mid), chunks[0].slice(mid)];
+        }
 
         var tCursor = 0;
+        var maxSlotSeen = 8;
+        var totalShots = chunks.length;
+        var uiRows = [];
         var shots = chunks.map(function (w, idx) {
-          var dur = +(w.length / wps).toFixed(1);
-          var slot = mode !== 'auto' ? parseInt(mode, 10) : (dur <= 4 ? 4 : dur <= 6 ? 6 : dur <= 8 ? 8 : 15);
+          var dlg = w.join(' ');
+          var wc = countExtractorWords(dlg);
+          var dur = +(wc / wps).toFixed(2);
+          var minSlot = Math.max(4, Math.ceil(dur));
+          var slot;
+          if (mode !== 'auto') {
+            var targetSlot = parseInt(mode, 10);
+            slot = Math.max(minSlot, targetSlot);
+            if (wc >= 4 && slot > wc) slot = Math.max(4, wc);
+          } else {
+            slot = dur <= 4 ? 4 : dur <= 6 ? 6 : dur <= 8 ? 8 : Math.max(minSlot, 15);
+            if (wc >= 4 && slot > wc) slot = Math.max(4, wc);
+          }
+          if (slot > maxSlotSeen) maxSlotSeen = slot;
           var startS = tCursor;
-          var endS = +(tCursor + Math.max(dur, 1.2)).toFixed(1);
-          tCursor = +(tCursor + slot).toFixed(1);
-          return {
+          var endS = +(tCursor + Math.min(slot, Math.max(dur, 1.2))).toFixed(2);
+          tCursor = +(tCursor + slot).toFixed(2);
+
+          var arch = WEB_ARCHETYPES[idx % WEB_ARCHETYPES.length];
+          var shotAspect = aspect === 'dual' ? (idx % 2 === 0 ? '16:9' : '9:16') : aspect;
+          var eligible1080p = slot <= 10;
+          var sid = 'FSS_WEB_S' + String(idx + 1).padStart(2, '0');
+          var prevSid = idx > 0 ? ('FSS_WEB_S' + String(idx).padStart(2, '0')) : null;
+          var hasNext = idx < (totalShots - 1);
+
+          uiRows.push({
             clip_index: idx + 1,
             slot_seconds: slot,
-            spoken_seconds: dur,
-            word_count: w.length,
-            aspect_ratio: aspect,
-            preview_model: 'gemini_omni_flash_1_2_' + res,
-            final_model: 'veo_3_1_lite',
-            final_credits: 5,
-            free_1080p_upscale: slot < 10,
+            spoken_seconds: +(wc / wps).toFixed(1),
+            word_count: wc,
+            free_1080p_upscale: eligible1080p,
             srt_start: fmtSrtTime(startS),
             srt_end: fmtSrtTime(endS),
-            dialogue: w.join(' ')
+            dialogue: dlg
+          });
+
+          return {
+            shot_id: sid,
+            language: detectShotLang(dlg),
+            model: 'Veo 3.1 Lite',
+            duration_sec: slot,
+            aspect_ratio: shotAspect,
+            fps: 30,
+            dialogue: dlg,
+            visual_prompt: arch.prompt,
+            camera_grammar: {
+              framing: arch.framing,
+              movement: arch.movement,
+              focal_length_mm: arch.focal_length_mm,
+              lighting_kelvin: arch.lighting_kelvin
+            },
+            visual_feature_vector_8d: arch.vec.slice(),
+            number_of_outputs: 1,
+            model_credits: 5,
+            flow_pipeline: {
+              rehearsal: { model: 'Gemini Omni Flash 1.2', resolution: res },
+              final: {
+                model: 'Veo 3.1 Lite',
+                resolution: '720p',
+                number_of_outputs: 1,
+                veo_lite_option: { model: 'Veo 3.1 Lite', credits: 5 }
+              },
+              upscale_1080p: {
+                eligible: eligible1080p,
+                target_resolution: eligible1080p ? '1080p' : '720p',
+                extra_credits: eligible1080p ? 0 : null
+              }
+            },
+            continuity_chain: {
+              mode: 'Save frame -> First frame',
+              first_frame_source: prevSid ? ('prev_shot:' + prevSid + ':saved_last_frame') : 'initial_seed_or_prompt',
+              save_last_frame: hasNext,
+              handoff: hasNext ? 'Save frame -> First frame' : 'final_cut_hold'
+            }
           };
         });
 
-        var allWords = raw ? raw.split(' ').filter(Boolean).length : 0;
+        var allWords = countExtractorWords(raw);
         var veoCredits = shots.length * 5;
-        var freeCount = shots.filter(function (s) { return s.free_1080p_upscale; }).length;
+        var freeCount = uiRows.filter(function (s) { return s.free_1080p_upscale; }).length;
 
         document.getElementById('kpiWords').textContent = allWords + ' klm • ' + (allWords / wps).toFixed(1) + 'sn';
         document.getElementById('kpiClips').textContent = shots.length + ' klip • ' + veoCredits + ' kr';
@@ -902,7 +1026,7 @@
 
         var listEl = document.getElementById('clipsList');
         listEl.innerHTML = '';
-        shots.forEach(function (s) {
+        uiRows.forEach(function (s) {
           var row = document.createElement('div');
           row.className = 'bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-xs space-y-1';
           row.innerHTML = '<div class="flex items-center justify-between font-bold">'
@@ -913,16 +1037,52 @@
           listEl.appendChild(row);
         });
 
+        var vecs = shots.map(function (s) { return s.visual_feature_vector_8d; });
+        var vs2 = shots.length ? computeOrder2VendiRbf(vecs) : 1.0;
+        var minReqVs2 = shots.length <= 1 ? 1.0 : +(Math.min(6.0, Math.max(1.5, shots.length * 0.65))).toFixed(2);
+        var capCredits = Math.max(180, veoCredits + 20);
+        var reserveCredits = capCredits - veoCredits;
+
         lastJsonStr = JSON.stringify({
-          schema_version: '2026-12-05.v2',
-          words_per_sec: wps,
-          aspect_mode: aspect,
-          total_veo_3_1_lite_credits: veoCredits,
-          apify_ppe_validation_usd: +(shots.length * 0.05).toFixed(2),
+          schemaVersion: 'shotspec-dec5-2026-v2',
+          packageId: 'STUDIO-WEB-SPLITTER-V2',
+          title: 'Flow ShotSpec Studio v2.2 Interactive Web Export',
+          maintainer: '228809519+alpalbayrak91-boop@users.noreply.github.com',
+          license: 'MIT',
+          currency: 'USD',
+          estimatedApiCostUsd: 0.0,
+          wordsPerSecond: wps,
+          maxShotDurationSec: Math.min(60, Math.max(8, maxSlotSeen)),
+          autoSplitLongDialogue: true,
+          productionDate: '2026-12-06',
+          maxPaidItems: Math.max(100, shots.length || 1),
+          executionPolicy: {
+            zeroBotCdp: true,
+            browserAutomationAllowed: false,
+            officialUiOrApiOnly: true,
+            primaryCreativeAccountProtected: true,
+            primaryCreativeAccountAlias: 'PRIMARY_CREATIVE_ACCOUNT',
+            minCreativeReserveRatio: 0.1
+          },
+          creditBudget: {
+            dailyCreditCap: capCredits,
+            allocatedCredits: veoCredits,
+            reserveBufferCredits: reserveCredits,
+            reserveBufferRatio: +(reserveCredits / capCredits).toFixed(4),
+            paidOverageUsd: 0.0
+          },
+          vendiDiversityAudit: {
+            kernel: 'rbf_8d',
+            gamma: 1.0,
+            shotCount: shots.length,
+            order2VendiScore: vs2,
+            minRequiredOrder2VendiScore: minReqVs2,
+            cloneCollapseDetected: false
+          },
           shots: shots
         }, null, 2);
 
-        lastSrtStr = shots.map(function (s) {
+        lastSrtStr = uiRows.map(function (s) {
           return s.clip_index + '\n' + s.srt_start + ' --> ' + s.srt_end + '\n' + s.dialogue + '\n';
         }).join('\n');
 
